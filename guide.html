@@ -37,10 +37,11 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色/深色模式">
-          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题（跟随系统/浅色/深色）">
+          <svg data-icon-system viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <svg data-icon-moon style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <span class="theme-label" data-theme-label>浅色模式</span>
+          <span class="theme-label" data-theme-label>跟随系统</span>
         </button>
 
         <a class="icon-btn" href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
@@ -118,7 +119,7 @@
           </div>
 
           <div class="ota-shot" data-zoomable data-zoom-caption="模型下载页 — 支持国内镜像自动测速下载 faster-whisper、Kokoro 与 Kanade 模型">
-            <img src="img/b379f14255f1ff5744f1e72a2c98fd7b.png" alt="llmFWL 模型下载真实界面" loading="lazy" decoding="async" />
+            <img src="img/b379f14255f1ff5744f1e72a2c98fd7b.webp" alt="llmFWL 模型下载真实界面" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -271,6 +272,23 @@ FREEOCS_PACKAGES=dist .venv/bin/python main.py --dev</code></pre>
               </div>
             </div>
           </div>
+
+          <div class="faq-item" id="disclaimer">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>免责声明与使用边界</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                <ul class="feature-list" style="margin:4px 0 0;">
+                  <li><strong>使用用途</strong>：本项目仅供个人学习研究、自动化技术探索与日常练习辅助效率提升，<strong>严禁</strong>用于正式考试、线上测验作弊或任何违反学校规章制度与平台服务条款的用途。</li>
+                  <li><strong>开源免费</strong>：llmFWL 遵循 <strong>AGPL-3.0-only</strong> 协议完全免费开源，作者未设立任何付费版本或商业收费渠道，请通过官方 GitHub 仓库及本页渠道获取，谨防第三方倒卖或捆绑恶意程序。</li>
+                  <li><strong>风险自担</strong>：大模型与本地识别能力均可能出错，软件默认关闭自动提交。是否启用自动提交及最终交卷结果均由用户自行核对与决定，因不当使用引发的账号风控、成绩异常或其他后果由使用者自行承担，作者与贡献者不承担任何直接或间接责任。</li>
+                  <li><strong>隐私与数据</strong>：本软件纯本地运行（仅监听 <code>127.0.0.1</code>），不包含遥测统计，不收集、不上传你的网站账号密码与个人学习数据；你填写的第三方 API Key 仅保存在本机配置文件中。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -309,6 +327,7 @@ FREEOCS_PACKAGES=dist .venv/bin/python main.py --dev</code></pre>
             <li><a href="#models">本地语音模型</a></li>
             <li><a href="#install">源码与开发命令</a></li>
             <li><a href="#faq">常见问题 FAQ</a></li>
+            <li><a href="#disclaimer">免责声明</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -322,7 +341,7 @@ FREEOCS_PACKAGES=dist .venv/bin/python main.py --dev</code></pre>
       <div class="footer-bottom">
         <span>© 2026 AstercoreTeam · qincnd &amp; XueZicheng. Licensed under AGPL-3.0-only.</span>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <span>仅供学习研究与辅助效率提升，请合理使用。</span>
+          <span>仅供学习研究与辅助效率提升 · <a href="#disclaimer" style="color:var(--primary-text);font-weight:500;">查看完整免责声明</a></span>
           <button class="lucky-btn" type="button" data-lucky-pull title="抽一张今日主题色签">✦ 手气不错</button>
         </div>
       </div>

@@ -38,10 +38,11 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色/深色模式">
-          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题（跟随系统/浅色/深色）">
+          <svg data-icon-system viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <svg data-icon-moon style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <span class="theme-label" data-theme-label>浅色模式</span>
+          <span class="theme-label" data-theme-label>跟随系统</span>
         </button>
 
         <a class="icon-btn" href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
@@ -110,7 +111,7 @@
                 class="stage-tab active"
                 type="button"
                 data-stage-tab
-                data-src="img/image.png"
+                data-src="img/image.webp"
                 data-title="首页总控台"
                 data-desc="选择需要处理的课程平台并启动，自动检查所需语音模型与音色样本的状态。"
               >首页总控</button>
@@ -119,7 +120,7 @@
                 class="stage-tab"
                 type="button"
                 data-stage-tab
-                data-src="img/b379f14255f1ff5744f1e72a2c98fd7b.png"
+                data-src="img/b379f14255f1ff5744f1e72a2c98fd7b.webp"
                 data-title="模型下载"
                 data-desc="统一管理 faster-whisper、Kokoro 与 Kanade 模型，支持 HF 镜像测速并自动跳过已有文件。"
               >模型下载</button>
@@ -128,7 +129,7 @@
                 class="stage-tab"
                 type="button"
                 data-stage-tab
-                data-src="img/d4e1aae10009ae1db9b08b2a7fdec2b9.png"
+                data-src="img/d4e1aae10009ae1db9b08b2a7fdec2b9.webp"
                 data-title="设置与数据清理"
                 data-desc="配置均保存在本机，API Key 不回显明文；支持查看并按需清理日志、模型与缓存目录。"
               >设置与清理</button>
@@ -137,7 +138,7 @@
                 class="stage-tab"
                 type="button"
                 data-stage-tab
-                data-src="img/0a37b5905a8690d03ad495839e8c415f.png"
+                data-src="img/0a37b5905a8690d03ad495839e8c415f.webp"
                 data-title="实时运行日志"
                 data-desc="聚合模块与框架事件，支持按日志级别与关键词筛选，方便定位卡点。"
               >运行日志</button>
@@ -146,7 +147,7 @@
                 class="stage-tab"
                 type="button"
                 data-stage-tab
-                data-src="img/241a8701b0cd0e93b413139599fb33ee.png"
+                data-src="img/241a8701b0cd0e93b413139599fb33ee.webp"
                 data-title="更新与安装"
                 data-desc="支持导入 OTA 增量更新包与插件/模块包，更新前自动校验与备份，必要时可回滚。"
               >更新与安装</button>
@@ -154,7 +155,7 @@
 
             <div class="stage-screen-wrap">
               <div class="stage-screen" data-stage-screen title="点击放大查看原图">
-                <img data-stage-img src="img/image.png" alt="llmFWL 首页总控台真实界面" />
+                <img data-stage-img src="img/image.webp" alt="llmFWL 首页总控台真实界面" decoding="async" />
               </div>
             </div>
 
@@ -437,7 +438,7 @@
       <div class="footer-bottom">
         <span>© 2026 AstercoreTeam · qincnd &amp; XueZicheng. Licensed under AGPL-3.0-only.</span>
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <span>仅供学习研究与辅助效率提升，请合理使用。</span>
+          <span>仅供学习研究与辅助效率提升 · <a href="guide.html#disclaimer" style="color:var(--primary-text);font-weight:500;">查看完整免责声明</a></span>
           <button class="lucky-btn" type="button" data-lucky-pull title="抽一张今日主题色签">✦ 手气不错</button>
         </div>
       </div>

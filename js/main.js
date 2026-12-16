@@ -15,14 +15,16 @@
   const THEME_KEY = "llmfwl-publicweb-theme-m3";
 
   /* ------------------------------------------------------------------------
-     1. Theme (Follows OS preference by default | Manual toggle persists)
+     1. Theme (3-state: system -> light -> dark -> system)
      ------------------------------------------------------------------------ */
-  function getSavedTheme() {
+  const THEME_ORDER = ["system", "light", "dark"];
+
+  function getThemePref() {
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      if (saved === "light" || saved === "dark") return saved;
+      if (saved === "system" || saved === "light" || saved === "dark") return saved;
     } catch (_) {}
-    return null;
+    return "system";
   }
 
   function getSystemTheme() {
@@ -32,30 +34,36 @@
     return "light";
   }
 
-  function getInitialTheme() {
-    return getSavedTheme() || getSystemTheme();
-  }
+  function applyThemePref(pref) {
+    const effective = pref === "system" ? getSystemTheme() : pref;
+    document.documentElement.setAttribute("data-theme", effective);
+    document.documentElement.setAttribute("data-theme-pref", pref);
 
-  function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+    const label = pref === "system" ? "跟随系统" : pref === "dark" ? "深色模式" : "浅色模式";
     document.querySelectorAll("[data-theme-label]").forEach((el) => {
-      el.textContent = theme === "dark" ? "深色模式" : "浅色模式";
+      el.textContent = label;
+    });
+    document.querySelectorAll("[data-icon-system]").forEach((el) => {
+      el.style.display = pref === "system" ? "inline-block" : "none";
     });
     document.querySelectorAll("[data-icon-sun]").forEach((el) => {
-      el.style.display = theme === "dark" ? "inline-block" : "none";
+      el.style.display = pref === "light" ? "inline-block" : "none";
     });
     document.querySelectorAll("[data-icon-moon]").forEach((el) => {
-      el.style.display = theme === "dark" ? "none" : "inline-block";
+      el.style.display = pref === "dark" ? "inline-block" : "none";
+    });
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("title", `当前主题：${label}（点击切换：跟随系统 / 浅色 / 深色）`);
     });
   }
 
   function initTheme() {
-    applyTheme(getInitialTheme());
+    applyThemePref(getThemePref());
     if (window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      const onSystemChange = (e) => {
-        if (!getSavedTheme()) {
-          applyTheme(e.matches ? "dark" : "light");
+      const onSystemChange = () => {
+        if (getThemePref() === "system") {
+          applyThemePref("system");
         }
       };
       if (typeof mq.addEventListener === "function") {
@@ -66,12 +74,12 @@
     }
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "light";
-        const next = current === "dark" ? "light" : "dark";
-        applyTheme(next);
+        const current = getThemePref();
+        const next = THEME_ORDER[(THEME_ORDER.indexOf(current) + 1) % THEME_ORDER.length];
         try {
           localStorage.setItem(THEME_KEY, next);
         } catch (_) {}
+        applyThemePref(next);
       });
     });
   }
@@ -319,8 +327,23 @@
       });
     });
 
+    function openFaqFromHash() {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (!hash) return;
+      const target = document.getElementById(hash);
+      if (target && target.classList.contains("faq-item")) {
+        target.classList.add("open");
+        const trigger = target.querySelector(".faq-q");
+        if (trigger) trigger.setAttribute("aria-expanded", "true");
+        syncOpenHeights();
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     syncOpenHeights();
+    openFaqFromHash();
     window.addEventListener("resize", syncOpenHeights);
+    window.addEventListener("hashchange", openFaqFromHash);
   }
 
   /* ------------------------------------------------------------------------
