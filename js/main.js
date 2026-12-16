@@ -929,8 +929,8 @@
     let dpr = 1;
     let rafId = 0;
     const points = [];
-    const MAX_POINTS = 18;
-    const LIFE_MS = 280;
+    const MAX_POINTS = 34;
+    const LIFE_MS = 460;
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1009,7 +1009,7 @@
         if (last) {
           const dx = e.clientX - last.x;
           const dy = e.clientY - last.y;
-          if (dx * dx + dy * dy < 4) return;
+          if (dx * dx + dy * dy < 2.25) return;
         }
         points.push({ x: e.clientX, y: e.clientY, t: now });
         if (points.length > MAX_POINTS) points.shift();
