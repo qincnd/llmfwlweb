@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>上手指南与 FAQ — llmFWL</title>
   <meta name="description" content="llmFWL 快速上手步骤、本地模型管理、源码开发运行命令与常见问题解答。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="上手指南与 FAQ — llmFWL" />
+  <meta property="og:description" content="llmFWL 快速上手步骤、本地模型管理、源码开发运行命令与常见问题解答。" />
+  <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     try {
       var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
     } catch (_) {}
   </script>
 </head>
@@ -111,7 +118,7 @@
           </div>
 
           <div class="ota-shot" data-zoomable data-zoom-caption="模型下载页 — 支持国内镜像自动测速下载 faster-whisper、Kokoro 与 Kanade 模型">
-            <img src="img/b379f14255f1ff5744f1e72a2c98fd7b.png" alt="llmFWL 模型下载真实界面" />
+            <img src="img/b379f14255f1ff5744f1e72a2c98fd7b.png" alt="llmFWL 模型下载真实界面" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -210,7 +217,7 @@ FREEOCS_PACKAGES=dist .venv/bin/python main.py --dev</code></pre>
               <span>软件收费吗？会不会上传我的账号或页面数据？</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
-            <div class="faq-a" style="max-height:240px;">
+            <div class="faq-a">
               <div class="faq-a-inner">
                 软件本体按 <strong>AGPL-3.0-only</strong> 免费开源，不含遥测统计。你需要在浏览器里自行登录课程账号，llmFWL 不保存网站密码；API Key 仅保存在本机配置文件中。使用本地 Ollama 无需 API 费用，使用云端模型则按对应服务商计费。
               </div>

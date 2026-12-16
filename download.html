@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>下载中心 — llmFWL</title>
   <meta name="description" content="下载 llmFWL 全量包、轻量包与 OTA 增量更新包，支持 GitHub Releases 与 123云盘、夸克网盘、百度网盘分流。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="下载中心 — llmFWL" />
+  <meta property="og:description" content="下载 llmFWL 全量包、轻量包与 OTA 增量更新包，支持 GitHub Releases 与国内网盘分流。" />
+  <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     try {
       var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
     } catch (_) {}
   </script>
 </head>
@@ -54,7 +61,7 @@
       <div class="container reveal">
         <div class="pill" style="margin-bottom:16px;">
           <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg>
-          <span>当前版本 <strong data-dl-version style="color:var(--text);">v1.0.2</strong> · 更新于 <span data-dl-date>2026-12-15</span> · AGPL-3.0 开源</span>
+          <span>当前版本 <strong data-dl-version style="color:var(--text);">v1.0.2</strong> · 更新于 <span data-dl-date>2026-12-16</span> · AGPL-3.0 开源</span>
         </div>
         <h1>下载 <span class="gemini-text">llmFWL</span></h1>
         <p>
@@ -97,7 +104,7 @@
           </div>
 
           <div class="ota-shot" data-zoomable data-zoom-caption="更新与安装页 — 支持识别 OTA 更新包与模块包，安装前自动校验并备份">
-            <img src="img/241a8701b0cd0e93b413139599fb33ee.png" alt="llmFWL 更新与安装真实界面" />
+            <img src="img/241a8701b0cd0e93b413139599fb33ee.png" alt="llmFWL 更新与安装真实界面" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -110,7 +117,7 @@
           <div class="eyebrow">其他下载</div>
           <h2 class="section-title">其他下载渠道</h2>
           <p class="section-desc">
-            提供全量包、轻量包与 OTA 更新包的网盘分流。带提取码的渠道支持一键复制，链接统一在 <code>js/downloads.js</code> 中维护。
+            提供全量包、轻量包与 OTA 更新包的网盘分流，带提取码的渠道支持一键复制。
           </p>
         </div>
 

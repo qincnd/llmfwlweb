@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>llmFWL — 本地优先的开源学习助手</title>
   <meta name="description" content="llmFWL 是一款免费开源、本地优先的学习助手桌面应用，支持 U校园、WE Learn、学习通、智慧树与 OneClass 常见练习辅助。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="llmFWL — 本地优先的开源学习助手" />
+  <meta property="og:description" content="支持 U校园、WE Learn、学习通、智慧树与 OneClass。本地优先、AGPL-3.0 开源，默认停在提交前由你核对。" />
+  <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     try {
       var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
     } catch (_) {}
   </script>
 </head>
@@ -57,7 +64,7 @@
         <div class="hero-inner reveal">
           <a class="pill" href="download.html">
             <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg>
-            <span>v1.0.2 · AGPL-3.0 开源 · 支持 Windows 与 Linux</span>
+            <span><span data-dl-version>v1.0.2</span> · AGPL-3.0 开源 · 支持 Windows 与 Linux</span>
             <span style="color:var(--primary-text);font-weight:650;">前往下载 →</span>
           </a>
 
@@ -194,7 +201,7 @@
             </ul>
             <div class="card-foot">
               <span>默认停在提交前</span>
-              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
+              <a href="features.html#p-ucampus" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
             </div>
           </article>
 
@@ -208,13 +215,13 @@
             <h3>WE Learn（外教社）</h3>
             <p>从目录页自动进入未完成任务，支持经典课件与 AI 增强版课件的常见题型回填。</p>
             <ul class="feature-list">
-              <li>经典课件优先读取自带答案数据，减少模型调用次数</li>
-              <li>支持备选卡选词、无题干选择题与经典连线题</li>
+              <li>经典课件与新版 AI 课件优先读取内嵌答案数据，减少模型调用次数</li>
+              <li>支持备选卡选词、无题干选择题、写作范文与经典连线题</li>
               <li>支持 Reading Aloud 逐句朗读，并防录音作业重复提交</li>
             </ul>
             <div class="card-foot">
               <span>默认停在提交前</span>
-              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
+              <a href="features.html#p-welearn" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
             </div>
           </article>
 
@@ -234,7 +241,7 @@
             </ul>
             <div class="card-foot">
               <span>默认停在提交前</span>
-              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
+              <a href="features.html#p-chaoxing" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
             </div>
           </article>
 
@@ -249,7 +256,7 @@
             <p>按章节目录依次读取单选、多选、判断、填空与简答题，复用全局大模型配置；支持跨子域保留状态与自定义点击间隔，默认停在提交页。</p>
             <div class="card-foot">
               <span>默认停在提交前</span>
-              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">查看详情 →</a>
+              <a href="features.html#p-wisdomtree" style="color:var(--primary-text);font-weight:600;">查看详情 →</a>
             </div>
           </article>
 
@@ -264,7 +271,7 @@
             <p>适配精讲计划练习页并支持自动跨周：选词填空兼容下拉框与拖拽槽，支持段落匹配、阅读、听力、作文与翻译，主动避开考试页面。</p>
             <div class="card-foot">
               <span>默认停在提交前</span>
-              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">查看详情 →</a>
+              <a href="features.html#p-oneclass" style="color:var(--primary-text);font-weight:600;">查看详情 →</a>
             </div>
           </article>
         </div>
@@ -411,9 +418,9 @@
         <div class="footer-col">
           <h4>支持平台</h4>
           <ul>
-            <li><a href="features.html#platform-details">U校园 · WE Learn</a></li>
-            <li><a href="features.html#platform-details">学习通 · 智慧树</a></li>
-            <li><a href="features.html#platform-details">OneClass 精讲计划</a></li>
+            <li><a href="features.html#p-ucampus">U校园 · WE Learn</a></li>
+            <li><a href="features.html#p-chaoxing">学习通 · 智慧树</a></li>
+            <li><a href="features.html#p-oneclass">OneClass 精讲计划</a></li>
           </ul>
         </div>
 
@@ -437,6 +444,7 @@
     </div>
   </footer>
 
+  <script src="js/downloads.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

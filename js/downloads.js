@@ -11,7 +11,7 @@
 
 window.LLMFWL_DOWNLOADS = {
   version: "1.0.2",
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-16",
   githubReleasesUrl: "https://github.com/AstercoreTeam/freeocs/releases",
 
   // 首次安装推荐（两个版本：全量包 & 轻量包）
@@ -83,7 +83,7 @@ window.LLMFWL_DOWNLOADS = {
       name: "123云盘",
       tag: "高速分流",
       desc: "",
-      url: "https://1833265005.share.123pan.cn/123pan/FVohTd-pmqQA?pwd=9fYi#",
+      url: "https://1833265005.share.123pan.cn/123pan/FVohTd-pmqQA?pwd=9fYi",
       code: "9fYi",
     },
     {

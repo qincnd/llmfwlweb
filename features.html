@@ -5,12 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>功能详情 — llmFWL</title>
   <meta name="description" content="了解 llmFWL 的 5 个网课平台适配范围、8 个内置能力插件与安全边界。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="功能详情 — llmFWL" />
+  <meta property="og:description" content="了解 llmFWL 的 5 个网课平台适配范围、8 个内置能力插件与安全边界。" />
+  <meta property="og:image" content="assets/logo.png" />
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
   <script>
     try {
       var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
-      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
     } catch (_) {}
   </script>
 </head>
@@ -72,7 +79,7 @@
         <div data-tabs class="reveal">
           <div class="tabs-bar" role="tablist">
             <button class="tab-btn active" type="button" data-tab-target="p-ucampus">U校园 · v0.13.24</button>
-            <button class="tab-btn" type="button" data-tab-target="p-welearn">WE Learn · v0.3.8</button>
+            <button class="tab-btn" type="button" data-tab-target="p-welearn">WE Learn · v0.3.9</button>
             <button class="tab-btn" type="button" data-tab-target="p-chaoxing">学习通 · v0.1.16</button>
             <button class="tab-btn" type="button" data-tab-target="p-wisdomtree">智慧树 · v0.3.1</button>
             <button class="tab-btn" type="button" data-tab-target="p-oneclass">OneClass · v0.1.3</button>
@@ -117,7 +124,7 @@
                 </div>
                 <ul class="feature-list">
                   <li><strong>经典课件</strong>：优先读取课件自带的答案数据回填选择、判断、填空与下拉题，减少模型消耗。</li>
-                  <li><strong>AI 增强课件</strong>：无自带答案数据时交由配置的文本模型作答，支持选择、判断、填空与问答。</li>
+                  <li><strong>AI 增强课件</strong>：支持 2026 新版 <code>pagecontrol</code> 课件的内嵌答案直填、写作编辑框与范文回填；无内嵌答案时交由文本模型作答。</li>
                   <li><strong>特殊控件</strong>：支持 <code>data-choosebox</code> 备选卡选词、无题干选择题与经典虚拟鼠标连线。</li>
                   <li><strong>听力与口语</strong>：支持本地 Whisper 转写音视频，以及 Reading Aloud 逐句朗读录音。</li>
                 </ul>
@@ -358,9 +365,9 @@
         <div class="footer-col">
           <h4>支持平台</h4>
           <ul>
-            <li><a href="#platform-details">U校园 · WE Learn</a></li>
-            <li><a href="#platform-details">学习通 · 智慧树</a></li>
-            <li><a href="#platform-details">OneClass 精讲计划</a></li>
+            <li><a href="#p-ucampus">U校园 · WE Learn</a></li>
+            <li><a href="#p-chaoxing">学习通 · 智慧树</a></li>
+            <li><a href="#p-oneclass">OneClass 精讲计划</a></li>
           </ul>
         </div>
         <div class="footer-col">

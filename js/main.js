@@ -15,14 +15,25 @@
   const THEME_KEY = "llmfwl-publicweb-theme-m3";
 
   /* ------------------------------------------------------------------------
-     1. Theme (Default: Google Crisp Light | Toggle: Material 3 Dark)
+     1. Theme (Follows OS preference by default | Manual toggle persists)
      ------------------------------------------------------------------------ */
-  function getInitialTheme() {
+  function getSavedTheme() {
     try {
       const saved = localStorage.getItem(THEME_KEY);
       if (saved === "light" || saved === "dark") return saved;
     } catch (_) {}
+    return null;
+  }
+
+  function getSystemTheme() {
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
     return "light";
+  }
+
+  function getInitialTheme() {
+    return getSavedTheme() || getSystemTheme();
   }
 
   function applyTheme(theme) {
@@ -40,6 +51,19 @@
 
   function initTheme() {
     applyTheme(getInitialTheme());
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onSystemChange = (e) => {
+        if (!getSavedTheme()) {
+          applyTheme(e.matches ? "dark" : "light");
+        }
+      };
+      if (typeof mq.addEventListener === "function") {
+        mq.addEventListener("change", onSystemChange);
+      } else if (typeof mq.addListener === "function") {
+        mq.addListener(onSystemChange);
+      }
+    }
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const current = document.documentElement.getAttribute("data-theme") || "light";
@@ -102,15 +126,27 @@
     const lbCap = lb.querySelector("[data-lb-caption]");
     const lbClose = lb.querySelector("[data-lb-close]");
 
+    let lastFocused = null;
+
     window.__openLightbox = (src, caption) => {
       if (!lbImg || !src) return;
+      lastFocused = document.activeElement;
       lbImg.src = src;
       lbImg.alt = caption || "";
       if (lbCap) lbCap.textContent = caption || "";
       lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (lbClose) lbClose.focus();
     };
 
-    const close = () => lb.classList.remove("open");
+    const close = () => {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+      lastFocused = null;
+    };
     if (lbClose) lbClose.addEventListener("click", close);
     lb.addEventListener("click", (e) => {
       if (e.target === lb) close();
@@ -140,7 +176,11 @@
     const zoomBtn = stage.querySelector("[data-stage-zoom]");
 
     function activate(tab) {
-      tabs.forEach((t) => t.classList.toggle("active", t === tab));
+      tabs.forEach((t) => {
+        const isActive = t === tab;
+        t.classList.toggle("active", isActive);
+        t.setAttribute("aria-selected", String(isActive));
+      });
       const src = tab.getAttribute("data-src");
       const title = tab.getAttribute("data-title") || "";
       const desc = tab.getAttribute("data-desc") || "";
@@ -157,6 +197,8 @@
     }
 
     tabs.forEach((tab) => {
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-selected", String(tab.classList.contains("active")));
       tab.addEventListener("click", () => activate(tab));
     });
 
@@ -173,19 +215,51 @@
      4. Tabs, FAQ & Copy
      ------------------------------------------------------------------------ */
   function initTabs() {
+    const tabGroups = [];
     document.querySelectorAll("[data-tabs]").forEach((root) => {
       const buttons = root.querySelectorAll("[data-tab-target]");
       const panels = root.querySelectorAll("[data-tab-panel]");
+
+      function selectTarget(target) {
+        let matched = false;
+        buttons.forEach((b) => {
+          const isActive = b.getAttribute("data-tab-target") === target;
+          if (isActive) matched = true;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        panels.forEach((p) =>
+          p.classList.toggle("active", p.getAttribute("data-tab-panel") === target)
+        );
+        return matched;
+      }
+
       buttons.forEach((btn) => {
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", String(btn.classList.contains("active")));
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-tab-target");
-          buttons.forEach((b) => b.classList.toggle("active", b === btn));
-          panels.forEach((p) =>
-            p.classList.toggle("active", p.getAttribute("data-tab-panel") === target)
-          );
+          if (target) selectTarget(target);
         });
       });
+
+      tabGroups.push({ root, selectTarget });
     });
+
+    function syncFromHash() {
+      const hash = (window.location.hash || "").replace(/^#/, "");
+      if (!hash) return;
+      for (const group of tabGroups) {
+        if (group.selectTarget(hash)) {
+          const section = group.root.closest("section") || group.root;
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+          break;
+        }
+      }
+    }
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
   }
 
   async function copyText(text, btn, doneLabel = "已复制") {
@@ -223,7 +297,18 @@
   }
 
   function initFaq() {
-    document.querySelectorAll(".faq-item").forEach((item) => {
+    const items = document.querySelectorAll(".faq-item");
+    if (!items.length) return;
+
+    function syncOpenHeights() {
+      items.forEach((item) => {
+        const body = item.querySelector(".faq-a");
+        if (!body) return;
+        body.style.maxHeight = item.classList.contains("open") ? body.scrollHeight + "px" : "0px";
+      });
+    }
+
+    items.forEach((item) => {
       const trigger = item.querySelector(".faq-q");
       const body = item.querySelector(".faq-a");
       if (!trigger || !body) return;
@@ -233,6 +318,9 @@
         body.style.maxHeight = isOpen ? body.scrollHeight + "px" : "0px";
       });
     });
+
+    syncOpenHeights();
+    window.addEventListener("resize", syncOpenHeights);
   }
 
   /* ------------------------------------------------------------------------
@@ -248,8 +336,7 @@
 
   function renderDownloadCenter() {
     const cfg = window.LLMFWL_DOWNLOADS;
-    const host = document.querySelector("[data-download-center]");
-    if (!cfg || !host) return;
+    if (!cfg) return;
 
     document.querySelectorAll("[data-dl-version]").forEach((el) => {
       el.textContent = `v${cfg.version}`;
@@ -257,6 +344,9 @@
     document.querySelectorAll("[data-dl-date]").forEach((el) => {
       el.textContent = cfg.updatedAt;
     });
+
+    const host = document.querySelector("[data-download-center]");
+    if (!host) return;
 
     // First-install two recommended cards: Full + Slim
     const primaryWrap = host.querySelector("[data-dl-primary]");
@@ -353,7 +443,7 @@
             `
             : `
               <div class="code-chip-row">
-                <span>发布后在 <code>js/downloads.js</code> 填写链接即生效</span>
+                <span>暂未上传，请先使用 123云盘 或 GitHub Releases</span>
               </div>
             `;
 
@@ -470,7 +560,7 @@
       }
     }
 
-    if (logoImg) {
+    if (logoImg && subtitleEl) {
       logoImg.title = "点我换一句";
       logoImg.addEventListener("click", (e) => {
         e.preventDefault();
