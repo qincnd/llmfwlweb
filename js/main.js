@@ -91,15 +91,25 @@
     const burger = document.querySelector("[data-nav-burger]");
     const links = document.querySelector("[data-nav-links]");
     if (!burger || !links) return;
-    burger.addEventListener("click", () => {
+    const closeNav = () => {
+      links.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    };
+    burger.addEventListener("click", (e) => {
+      e.stopPropagation();
       const open = links.classList.toggle("open");
       burger.setAttribute("aria-expanded", String(open));
     });
     links.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        links.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", closeNav);
+    });
+    document.addEventListener("click", (e) => {
+      if (links.classList.contains("open") && !links.contains(e.target) && !burger.contains(e.target)) {
+        closeNav();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && links.classList.contains("open")) closeNav();
     });
   }
 
