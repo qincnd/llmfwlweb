@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>功能详情 — llmFWL</title>
+  <meta name="description" content="了解 llmFWL 的 5 个网课平台适配范围、8 个内置能力插件与安全边界。" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+        <span>llmFWL</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="download.html">下载</a>
+        <a class="nav-link active" href="features.html">功能详情</a>
+        <a class="nav-link" href="guide.html">上手指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色/深色模式">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label" data-theme-label>浅色模式</span>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm nav-dl-cta" href="download.html">下载软件</a>
+
+        <button class="icon-btn nav-burger" type="button" data-nav-burger aria-expanded="false" aria-label="展开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container reveal">
+        <div class="eyebrow">能力与适配说明</div>
+        <h1>5 个平台适配范围与<span class="gemini-text">内置插件</span></h1>
+        <p>
+          下面列出各平台已适配的常见题型、已知限制、8 个内置能力插件，以及程序默认遵循的安全边界。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5 Platform Deep Dive (badge-free) -->
+    <section class="section section-tinted" id="platform-details">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">平台适配详情</div>
+          <h2 class="section-title">支持题型与已知边界</h2>
+          <p class="section-desc">切换下方平台标签，查看各模块已验证的题型及限制说明。</p>
+        </div>
+
+        <div data-tabs class="reveal">
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" type="button" data-tab-target="p-ucampus">U校园 · v0.13.24</button>
+            <button class="tab-btn" type="button" data-tab-target="p-welearn">WE Learn · v0.3.8</button>
+            <button class="tab-btn" type="button" data-tab-target="p-chaoxing">学习通 · v0.1.16</button>
+            <button class="tab-btn" type="button" data-tab-target="p-wisdomtree">智慧树 · v0.3.1</button>
+            <button class="tab-btn" type="button" data-tab-target="p-oneclass">OneClass · v0.1.3</button>
+          </div>
+
+          <div class="tab-panel active" data-tab-panel="p-ucampus">
+            <div class="grid-2">
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">U校园（Unipus）支持范围</h3>
+                  <span class="card-meta">ucontent.unipus.cn</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>目录扫描</strong>：扫描 Module 1..N，优先进入「进行中」任务，自动关闭单元提示弹窗。</li>
+                  <li><strong>常见题型</strong>：单选、多选、下拉、选词填空、段落/人物匹配、词汇题、多空、问答、闪卡、Self-check（自动勾选 Got it，不调用模型）。</li>
+                  <li><strong>听力与听写</strong>：下载听力音频交由本地 faster-whisper 转写；听写按字母格数进行长度对齐。</li>
+                  <li><strong>口语跟读 / 对话补全</strong>：使用 KokoClone 合成语音并通过虚拟麦克风录制，对话补全低于 60 分会自动尝试补录。</li>
+                  <li><strong>视频与 ipublish</strong>：支持进度拖动完成观看记录（30 分钟内同视频不重播）；兼容 ipublish 发布页常见题组与自评表。</li>
+                </ul>
+              </div>
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">辅助选项与限制</h3>
+                  <span class="card-meta">默认停在提交前</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>AI 网页兜底</strong>：遇到未适配页面时保存快照，由模型生成最多 6 步安全操作（过滤提交/交卷/发布按钮）。</li>
+                  <li><strong>重答本页 &amp; 直接生成</strong>：支持重答当前已作答页面；缺少视频上下文时可在面板开启「直接生成」。</li>
+                  <li><strong>悬浮控制器</strong>：页面右下角悬浮面板支持拖动、双击复位，位置与开关自动保存。</li>
+                  <li><strong>限制说明</strong>：讨论区只填内容不发布；文件上传及仅支持手机 App 的题型留待人工处理。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="p-welearn">
+            <div class="grid-2">
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">WE Learn（外教社随行课堂）</h3>
+                  <span class="card-meta">welearn.sflep.com</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>经典课件</strong>：优先读取课件自带的答案数据回填选择、判断、填空与下拉题，减少模型消耗。</li>
+                  <li><strong>AI 增强课件</strong>：无自带答案数据时交由配置的文本模型作答，支持选择、判断、填空与问答。</li>
+                  <li><strong>特殊控件</strong>：支持 <code>data-choosebox</code> 备选卡选词、无题干选择题与经典虚拟鼠标连线。</li>
+                  <li><strong>听力与口语</strong>：支持本地 Whisper 转写音视频，以及 Reading Aloud 逐句朗读录音。</li>
+                </ul>
+              </div>
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">流程控制与限制</h3>
+                  <span class="card-meta">默认停在提交前</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>目录推进</strong>：自动展开未完成单元，做完一节后尝试进入下节，到底后返回目录。</li>
+                  <li><strong>防重复处理</strong>：记录页面状态并对录音提交做去重，避免重复作答或重复提交。</li>
+                  <li><strong>提交开关</strong>：默认只回填/录音不提交；可在面板或首页显式开启自动提交。</li>
+                  <li><strong>限制说明</strong>：手机 App 专属二维码题目无法自动处理，部分复杂排序与口语评分需人工完成。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="p-chaoxing">
+            <div class="grid-2">
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">学习通（超星 mooc2 / mooc1）</h3>
+                  <span class="card-meta">chaoxing.com</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>任务点识别</strong>：检测页面自带的任务点完成标记，已完成项直接跳过，不重复播放或答题。</li>
+                  <li><strong>视频与弹题</strong>：静音倍速播放（0.5–4×），拦截 <code>mouseout</code> 暂停；支持视频弹题作答与加载失败时自动切线路。</li>
+                  <li><strong>截图 OCR 辅助</strong>：对做题页可见题目区域截图放大，由本地 RapidOCR 还原 <code>font-cxsecret</code> 混淆字体，按批请求模型。</li>
+                  <li><strong>章节推进</strong>：优先点击右侧目录中下一个未完成章节，跳过已完成章节与已批阅答案页。</li>
+                </ul>
+              </div>
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">使用前提与限制</h3>
+                  <span class="card-meta">默认停在提交前</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>编解码器</strong>：内置 Thorium 138 包含 H.264/AAC，可正常播放 MP4 课程视频（普通开源 Chromium 可能提示安装 Flash）。</li>
+                  <li><strong>跳过选项</strong>：控制台提供「跳过视频」与「跳过答题」开关，可按需调整。</li>
+                  <li><strong>窗口可见性</strong>：截图 OCR 依赖当前标签页可见，窗口最小化时会自动回退 DOM 文本。</li>
+                  <li><strong>限制说明</strong>：连线、排序与口语题暂不自动作答；倍速过高可能导致平台不计入有效观看时长。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="p-wisdomtree">
+            <div class="grid-2">
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">智慧树（知到）</h3>
+                  <span class="card-meta">zhihuishu.com</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>支持题型</strong>：按课程目录读取可用章节，支持单选、多选、判断、填空与简答题。</li>
+                  <li><strong>模型复用</strong>：直接使用框架配置的全局大模型，无需单独填写密钥。</li>
+                  <li><strong>节奏配置</strong>：支持调整掌握度目标（默认 85%）、重做次数上限与随机点击间隔。</li>
+                </ul>
+              </div>
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">状态保存与限制</h3>
+                  <span class="card-meta">默认停在提交前</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>跨子域恢复</strong>：页面进度保存在本地模块数据目录，子域跳转后可继续。</li>
+                  <li><strong>限制说明</strong>：不处理登录、验证码或风控；默认停在提交页，需显式开启 <code>auto_submit</code> 才自动确认提交。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="p-oneclass">
+            <div class="grid-2">
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">OneClass（精讲计划）</h3>
+                  <span class="card-meta">stu.oneclass.cn</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>适配题型</strong>：选词填空（下拉与拖拽槽双兼容）、段落匹配、阅读理解、听力、作文（参考词数要求）与中译英翻译。</li>
+                  <li><strong>跨周推进</strong>：当前周全部完成后可自动切换到下一个已解锁周次，随时可手动停止或跳过。</li>
+                  <li><strong>听力处理</strong>：优先读取页面内联 <code>info.parse</code> 原文，缺失时再下载音频转写。</li>
+                </ul>
+              </div>
+              <div class="card card-elevated">
+                <div class="card-head">
+                  <h3 style="margin:0;">缓存与范围边界</h3>
+                  <span class="card-meta">默认停在提交前</span>
+                </div>
+                <ul class="feature-list">
+                  <li><strong>刷新恢复</strong>：已填入答案缓存在 <code>sessionStorage</code>，刷新页面时直接恢复以减少重复调用。</li>
+                  <li><strong>范围边界</strong>：仅作用于精讲计划练习页，不处理 <code>/exam</code> 与 <code>/question</code> 考试真题页。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 Plugins Table (badge-free) -->
+    <section class="section" id="plugins">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">内置能力插件</div>
+          <h2 class="section-title">8 个内置插件，本地与云端按需切换</h2>
+          <p class="section-desc">
+            框架启动时优先绑定本地实现；若本机性能有限，可在「设置 → 能力绑定」中切换到云端接口。
+          </p>
+        </div>
+
+        <div class="data-table-wrap reveal">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>插件 ID</th>
+                <th>能力 ID</th>
+                <th>运行方式</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono"><strong>llm_openai</strong></td>
+                <td><code>llm.chat</code></td>
+                <td>云端 / 本地 Ollama</td>
+                <td>OpenAI 兼容接口，支持 DeepSeek、中转服务及本机 Ollama，附带 Token 统计与调用记录。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>answer_basic</strong></td>
+                <td><code>answer.choice</code></td>
+                <td>组合能力</td>
+                <td>基于 <code>llm.chat</code> 的基础单选题作答辅助。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>asr_whisper</strong></td>
+                <td><code>media.asr</code></td>
+                <td>本地默认</td>
+                <td>使用 faster-whisper（CPU/CUDA）离线转写英语听力音频。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>asr_openai</strong></td>
+                <td><code>media.asr</code></td>
+                <td>云端可选</td>
+                <td>调用 OpenAI 兼容 <code>/audio/transcriptions</code> 接口转写音频。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>tts_kokoclone</strong></td>
+                <td><code>media.tts</code></td>
+                <td>本地默认</td>
+                <td>Kokoro + Kanade + Vocoder 本地语音合成，支持使用参考音色。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>tts_system</strong></td>
+                <td><code>media.tts</code></td>
+                <td>本地轻量</td>
+                <td>调用操作系统自带语音引擎（Windows SAPI5 / Linux espeak-ng），无需额外模型文件。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>tts_openai</strong></td>
+                <td><code>media.tts</code></td>
+                <td>云端可选</td>
+                <td>调用 OpenAI 兼容 <code>/audio/speech</code> 接口合成语音。</td>
+              </tr>
+              <tr>
+                <td class="mono"><strong>ocr_rapid</strong></td>
+                <td><code>media.ocr</code></td>
+                <td>本地默认</td>
+                <td>基于 RapidOCR + ONNX Runtime 的离线文字识别，用于辅助解析混淆字体题目。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Extras (badge-free) -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">框架特性</div>
+          <h2 class="section-title">一些提升日常体验的细节</h2>
+        </div>
+
+        <div class="grid-3 reveal">
+          <article class="card card-elevated">
+            <span class="card-kicker" style="margin-bottom:10px;">多标签会话</span>
+            <h3>独立控制台与会话隔离</h3>
+            <p>每个模块支持打开独立的 pywebview 控制台子窗口，最多支持 8 个标签页会话并行隔离运行。</p>
+          </article>
+          <article class="card card-elevated">
+            <span class="card-kicker" style="margin-bottom:10px;">用量可观测</span>
+            <h3>Token 统计与调用记录</h3>
+            <p>提供缓存命中/未命中分项单价估算与消费限额提醒，每次调用脱敏记录在本地 <code>ai-calls/</code> 中。</p>
+          </article>
+          <article class="card card-elevated">
+            <span class="card-kicker" style="margin-bottom:10px;">界面定制</span>
+            <h3>主题切换与趣味祈愿</h3>
+            <p>支持浅色、暗黑与多套主题皮肤，并内置了与 Token 里程碑联动的主题祈愿抽卡小功能。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>准备下载体验？</h2>
+          <p>下载页提供全量包、轻量包与 OTA 更新包，支持 GitHub 与其他下载渠道。</p>
+          <a class="btn btn-primary btn-lg" href="download.html">前往下载中心 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+            <span>llmFWL</span>
+          </a>
+          <p>本地优先、插件化的开源学习助手桌面应用，减少重复机械操作，把决定权留给你。</p>
+        </div>
+        <div class="footer-col">
+          <h4>站点导航</h4>
+          <ul>
+            <li><a href="index.html">首页总览</a></li>
+            <li><a href="download.html">下载中心</a></li>
+            <li><a href="features.html">功能详情</a></li>
+            <li><a href="guide.html">上手指南</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>支持平台</h4>
+          <ul>
+            <li><a href="#platform-details">U校园 · WE Learn</a></li>
+            <li><a href="#platform-details">学习通 · 智慧树</a></li>
+            <li><a href="#platform-details">OneClass 精讲计划</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>开源协议</h4>
+          <ul>
+            <li><a href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a></li>
+            <li><a href="https://spdx.org/licenses/AGPL-3.0-only.html" target="_blank" rel="noopener noreferrer">AGPL-3.0-only 许可</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AstercoreTeam · qincnd &amp; XueZicheng. Licensed under AGPL-3.0-only.</span>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span>仅供学习研究与辅助效率提升，请合理使用。</span>
+          <button class="lucky-btn" type="button" data-lucky-pull title="抽一张今日主题色签">✦ 手气不错</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

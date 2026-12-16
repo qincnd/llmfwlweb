@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>llmFWL — 本地优先的开源学习助手</title>
+  <meta name="description" content="llmFWL 是一款免费开源、本地优先的学习助手桌面应用，支持 U校园、WE Learn、学习通、智慧树与 OneClass 常见练习辅助。" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+        <span>llmFWL</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links aria-label="主导航">
+        <a class="nav-link active" href="index.html">首页</a>
+        <a class="nav-link" href="download.html">下载</a>
+        <a class="nav-link" href="features.html">功能详情</a>
+        <a class="nav-link" href="guide.html">上手指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色/深色模式">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label" data-theme-label>浅色模式</span>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm nav-dl-cta" href="download.html">下载软件</a>
+
+        <button class="icon-btn nav-burger" type="button" data-nav-burger aria-expanded="false" aria-label="展开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Real Dark App Showcase -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner reveal">
+          <a class="pill" href="download.html">
+            <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg>
+            <span>v1.0.2 · AGPL-3.0 开源 · 支持 Windows 与 Linux</span>
+            <span style="color:var(--primary-text);font-weight:650;">前往下载 →</span>
+          </a>
+
+          <h1 class="hero-title">
+            老实刷课，很枯燥吧。<br />
+            把时间留给<span class="gemini-text">更想学的内容</span>。
+          </h1>
+
+          <p class="hero-sub" data-egg-subtitle>
+            支持 <strong>U校园、WE Learn、学习通、智慧树与 OneClass</strong>。
+            连接你自己的大模型与本机语音、OCR 能力辅助完成常见练习，默认停在提交前由你核对。
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="download.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>下载 llmFWL</span>
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#platforms">查看支持的平台</a>
+          </div>
+
+          <div class="hero-footnote">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              AGPL-3.0 免费开源
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              本地运行，不收集账号信息
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              支持内置 Thorium 浏览器
+            </span>
+          </div>
+        </div>
+
+        <!-- Real Dark App Showcase -->
+        <div class="stage-wrap reveal" data-app-stage>
+          <div class="stage-surface">
+            <div class="stage-tabs" role="tablist" aria-label="切换软件真实界面预览">
+              <button
+                class="stage-tab active"
+                type="button"
+                data-stage-tab
+                data-src="img/image.png"
+                data-title="首页总控台"
+                data-desc="选择需要处理的课程平台并启动，自动检查所需语音模型与音色样本的状态。"
+              >首页总控</button>
+
+              <button
+                class="stage-tab"
+                type="button"
+                data-stage-tab
+                data-src="img/b379f14255f1ff5744f1e72a2c98fd7b.png"
+                data-title="模型下载"
+                data-desc="统一管理 faster-whisper、Kokoro 与 Kanade 模型，支持 HF 镜像测速并自动跳过已有文件。"
+              >模型下载</button>
+
+              <button
+                class="stage-tab"
+                type="button"
+                data-stage-tab
+                data-src="img/d4e1aae10009ae1db9b08b2a7fdec2b9.png"
+                data-title="设置与数据清理"
+                data-desc="配置均保存在本机，API Key 不回显明文；支持查看并按需清理日志、模型与缓存目录。"
+              >设置与清理</button>
+
+              <button
+                class="stage-tab"
+                type="button"
+                data-stage-tab
+                data-src="img/0a37b5905a8690d03ad495839e8c415f.png"
+                data-title="实时运行日志"
+                data-desc="聚合模块与框架事件，支持按日志级别与关键词筛选，方便定位卡点。"
+              >运行日志</button>
+
+              <button
+                class="stage-tab"
+                type="button"
+                data-stage-tab
+                data-src="img/241a8701b0cd0e93b413139599fb33ee.png"
+                data-title="更新与安装"
+                data-desc="支持导入 OTA 增量更新包与插件/模块包，更新前自动校验与备份，必要时可回滚。"
+              >更新与安装</button>
+            </div>
+
+            <div class="stage-screen-wrap">
+              <div class="stage-screen" data-stage-screen title="点击放大查看原图">
+                <img data-stage-img src="img/image.png" alt="llmFWL 首页总控台真实界面" />
+              </div>
+            </div>
+
+            <div class="stage-bar">
+              <div>
+                <div class="stage-caption-title" data-stage-title>首页总控台</div>
+                <div class="stage-caption-desc" data-stage-desc>选择需要处理的课程平台并启动，自动检查所需语音模型与音色样本的状态。</div>
+              </div>
+              <button class="stage-zoom-btn" type="button" data-stage-zoom>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <span>放大原图</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Platforms Matrix (badge-free) -->
+    <section class="section section-tinted" id="platforms">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <div class="eyebrow">支持平台</div>
+          <h2 class="section-title">五个常见网课平台，一个桌面端统一适配</h2>
+          <p class="section-desc">
+            每个平台以独立模块包运行，登录你自己的课程页面后，在右下角悬浮窗即可启动或停止。
+          </p>
+        </div>
+
+        <div class="bento-5">
+          <article class="card card-elevated reveal">
+            <div class="card-head">
+              <span class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <span class="card-meta">ucontent.unipus.cn</span>
+            </div>
+            <h3>U校园（Unipus）</h3>
+            <p>覆盖常见英语练习题型，包括选择、选词填空、段落匹配、单词闪卡与 ipublish 题组。</p>
+            <ul class="feature-list">
+              <li>听力音频由本地 faster-whisper 转写，听写题按字母格数对齐</li>
+              <li>口语跟读与对话补全可通过合成语音模拟麦克风录制</li>
+              <li>遇到未适配的新页面会保存快照，并尝试有限步骤的 AI 操作辅助</li>
+            </ul>
+            <div class="card-foot">
+              <span>默认停在提交前</span>
+              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
+            </div>
+          </article>
+
+          <article class="card card-elevated reveal">
+            <div class="card-head">
+              <span class="card-icon ic-cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span class="card-meta">welearn.sflep.com</span>
+            </div>
+            <h3>WE Learn（外教社）</h3>
+            <p>从目录页自动进入未完成任务，支持经典课件与 AI 增强版课件的常见题型回填。</p>
+            <ul class="feature-list">
+              <li>经典课件优先读取自带答案数据，减少模型调用次数</li>
+              <li>支持备选卡选词、无题干选择题与经典连线题</li>
+              <li>支持 Reading Aloud 逐句朗读，并防录音作业重复提交</li>
+            </ul>
+            <div class="card-foot">
+              <span>默认停在提交前</span>
+              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
+            </div>
+          </article>
+
+          <article class="card card-elevated reveal">
+            <div class="card-head">
+              <span class="card-icon ic-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+              </span>
+              <span class="card-meta">chaoxing.com</span>
+            </div>
+            <h3>学习通（超星）</h3>
+            <p>识别已完成任务点避免重复播放，支持静音倍速看视频、回答视频弹题与章节测验。</p>
+            <ul class="feature-list">
+              <li>通过截图放大与本地 RapidOCR 辅助识别混淆字体题目</li>
+              <li>配合带 H.264/AAC 的内置 Thorium 正常播放 MP4 课程视频</li>
+              <li>线路加载失败时自动尝试切换公网线路，测验按批请求模型</li>
+            </ul>
+            <div class="card-foot">
+              <span>默认停在提交前</span>
+              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">题型明细 →</a>
+            </div>
+          </article>
+
+          <article class="card card-elevated reveal">
+            <div class="card-head">
+              <span class="card-icon ic-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </span>
+              <span class="card-meta">zhihuishu.com</span>
+            </div>
+            <h3>智慧树（知到）</h3>
+            <p>按章节目录依次读取单选、多选、判断、填空与简答题，复用全局大模型配置；支持跨子域保留状态与自定义点击间隔，默认停在提交页。</p>
+            <div class="card-foot">
+              <span>默认停在提交前</span>
+              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">查看详情 →</a>
+            </div>
+          </article>
+
+          <article class="card card-elevated reveal">
+            <div class="card-head">
+              <span class="card-icon ic-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </span>
+              <span class="card-meta">stu.oneclass.cn</span>
+            </div>
+            <h3>OneClass（精讲计划）</h3>
+            <p>适配精讲计划练习页并支持自动跨周：选词填空兼容下拉框与拖拽槽，支持段落匹配、阅读、听力、作文与翻译，主动避开考试页面。</p>
+            <div class="card-foot">
+              <span>默认停在提交前</span>
+              <a href="features.html#platform-details" style="color:var(--primary-text);font-weight:600;">查看详情 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Key Capabilities (calm, honest, badge-free) -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">设计特点</div>
+          <h2 class="section-title">本地优先，能力按需组合</h2>
+          <p class="section-desc">
+            把音频转写、语音合成、OCR 与大模型接口拆分为独立插件，尽量在本地完成处理，同时保留随时切回云端的灵活性。
+          </p>
+        </div>
+
+        <div class="bento-asym">
+          <article class="card card-featured span-7 reveal">
+            <div class="card-head">
+              <span class="card-kicker">本地语音能力 · KokoClone &amp; faster-whisper</span>
+            </div>
+            <h3>离线处理英语听力与口语朗读</h3>
+            <p>
+              听力题可通过本地 <strong>faster-whisper</strong> 转写音频；口语跟读支持用你提供的短参考音频，由本地 <strong>KokoClone（Kokoro + Kanade）</strong> 合成语音并通过虚拟麦克风输入网页录音控件。
+            </p>
+            <ul class="feature-list">
+              <li>无需购买第三方语音接口，音频样本保留在本机</li>
+              <li>若不需要英语听力/口语功能，可直接选用轻量包跳过这些模型</li>
+            </ul>
+          </article>
+
+          <article class="card span-5 reveal">
+            <div class="card-head">
+              <span class="card-kicker">本地图文识别 · RapidOCR</span>
+            </div>
+            <h3>截图 OCR 辅助识别混淆字体</h3>
+            <p>
+              面对学习通做题页的字体混淆（<code>font-cxsecret</code>），模块可截取可见题目区域并放大，交由本地 <strong>RapidOCR</strong> 识别渲染后的文字再提交给模型。
+            </p>
+          </article>
+
+          <article class="card span-5 reveal">
+            <div class="card-head">
+              <span class="card-kicker">安全边界 · 默认不自动提交</span>
+            </div>
+            <h3>把提交与交卷留给你决定</h3>
+            <p>
+              大模型仍有可能出错，因此所有模块默认在填完答案后停在提交前。若你在特定课程中希望连续推进，可在对应模块的面板里显式开启「自动提交」。
+            </p>
+          </article>
+
+          <article class="card span-7 reveal">
+            <div class="card-head">
+              <span class="card-kicker">模型与透明控制 · Ollama / DeepSeek</span>
+            </div>
+            <h3>自由选择本地模型或云端 API</h3>
+            <p>
+              兼容 DeepSeek 等 OpenAI 协议接口与本机 <strong>Ollama</strong>（推荐 <code>qwen2.5vl:7b</code>）。内置 Token 用量统计、消费限额提醒与脱敏的 AI 调用记录，支持多标签页独立会话并发运行。
+            </p>
+            <div class="card-foot">
+              <span>仅监听本机 127.0.0.1，源码以 AGPL-3.0 公开</span>
+              <a href="features.html#plugins" style="color:var(--primary-text);font-weight:600;">查看全部 8 个内置插件 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Flow -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-head centered reveal">
+          <div class="eyebrow">快速开始</div>
+          <h2 class="section-title">三步完成安装与配置</h2>
+          <p class="section-desc">根据网络与硬盘情况选择全量包或轻量包，按软件内引导即可完成初始化。</p>
+        </div>
+
+        <div class="grid-3 reveal">
+          <div class="card card-elevated">
+            <div class="step-num">01</div>
+            <h3>选择安装包</h3>
+            <p>首次安装推荐选「全量包」（内置全部模型与 Chromium，解压即用），或选体积更小的「轻量包」。</p>
+          </div>
+          <div class="card card-elevated">
+            <div class="step-num">02</div>
+            <h3>配置大模型</h3>
+            <p>首次启动向导可检测本机 Ollama，或填入 DeepSeek 等 OpenAI 兼容 API Key 并测试连通性。</p>
+          </div>
+          <div class="card card-elevated">
+            <div class="step-num">03</div>
+            <h3>进入课程并启动</h3>
+            <p>从首页打开目标网站并登录，进入课程目录或练习页后点击页面右下角悬浮窗的「开始」。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <h2>准备试试看吗？</h2>
+          <p>前往下载页按需选择全量包、轻量包或 OTA 增量更新包，支持 GitHub 与其他下载渠道。</p>
+          <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;">
+            <a class="btn btn-primary btn-lg" href="download.html">前往下载中心 →</a>
+            <a class="btn btn-outlined btn-lg" href="guide.html">先看上手指南与 FAQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="大图预览">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" data-lb-close aria-label="关闭大图">×</button>
+      <img data-lb-img src="" alt="" />
+      <div class="lightbox-caption" data-lb-caption></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+            <span>llmFWL</span>
+          </a>
+          <p>本地优先、插件化的开源学习助手桌面应用，减少重复机械操作，把决定权留给你。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>站点导航</h4>
+          <ul>
+            <li><a href="index.html">首页总览</a></li>
+            <li><a href="download.html">下载中心</a></li>
+            <li><a href="features.html">功能详情</a></li>
+            <li><a href="guide.html">上手指南</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>支持平台</h4>
+          <ul>
+            <li><a href="features.html#platform-details">U校园 · WE Learn</a></li>
+            <li><a href="features.html#platform-details">学习通 · 智慧树</a></li>
+            <li><a href="features.html#platform-details">OneClass 精讲计划</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>开源与社区</h4>
+          <ul>
+            <li><a href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a></li>
+            <li><a href="download.html">全量包 / 轻量包 / OTA</a></li>
+            <li><a href="https://spdx.org/licenses/AGPL-3.0-only.html" target="_blank" rel="noopener noreferrer">AGPL-3.0-only 许可</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 AstercoreTeam · qincnd &amp; XueZicheng. Licensed under AGPL-3.0-only.</span>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span>仅供学习研究与辅助效率提升，请合理使用。</span>
+          <button class="lucky-btn" type="button" data-lucky-pull title="抽一张今日主题色签">✦ 手气不错</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

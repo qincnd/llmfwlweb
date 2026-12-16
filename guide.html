@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>上手指南与 FAQ — llmFWL</title>
+  <meta name="description" content="llmFWL 快速上手步骤、本地模型管理、源码开发运行命令与常见问题解答。" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+        <span>llmFWL</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="download.html">下载</a>
+        <a class="nav-link" href="features.html">功能详情</a>
+        <a class="nav-link active" href="guide.html">上手指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色/深色模式">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label" data-theme-label>浅色模式</span>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+
+        <a class="btn btn-primary btn-sm nav-dl-cta" href="download.html">下载软件</a>
+
+        <button class="icon-btn nav-burger" type="button" data-nav-burger aria-expanded="false" aria-label="展开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container reveal">
+        <div class="eyebrow">使用指南与常见问题</div>
+        <h1>快速上手 <span class="gemini-text">llmFWL</span></h1>
+        <p>
+          包含首次安装的初始化步骤、本地模型说明、Linux 与开发者的源码运行命令，以及常见问题解答。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4 Steps -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">首次启动流程</div>
+          <h2 class="section-title">四步完成初始化</h2>
+        </div>
+
+        <div class="grid-4 reveal">
+          <div class="card card-elevated">
+            <div class="step-num">01</div>
+            <h3>下载并启动</h3>
+            <p>在 <a href="download.html" style="color:var(--primary-text);font-weight:600;">下载页</a> 选择全量包（内置全部模型与 Chromium）或轻量包，解压后运行 <code>llmFWL.exe</code>。</p>
+          </div>
+          <div class="card card-elevated">
+            <div class="step-num">02</div>
+            <h3>按需补充组件</h3>
+            <p>如果下载的是轻量包，首次启动向导会引导按需下载内置 Thorium 浏览器与英语课语音模型。</p>
+          </div>
+          <div class="card card-elevated">
+            <div class="step-num">03</div>
+            <h3>配置大模型</h3>
+            <p>检测并连接本机 <strong>Ollama</strong>（推荐 <code>qwen2.5vl:7b</code>），或填写 DeepSeek 等 OpenAI 兼容 API Key 并测试连通性。</p>
+          </div>
+          <div class="card card-elevated">
+            <div class="step-num">04</div>
+            <h3>登录课程并启动</h3>
+            <p>在首页选择网站并打开浏览器登录，进入课程目录或练习页后点击页面右下角悬浮窗「开始」。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Download Visual Guide -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="ota-preview-box reveal">
+          <div>
+            <div class="eyebrow">本地语音模型管理</div>
+            <h2 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.15rem);">使用轻量包时，模型可在软件内按需拉取</h2>
+            <p class="section-desc" style="font-size:0.95rem;margin-bottom:18px;">
+              如果下载的是全量包，所需模型已随包内置；如果选用轻量包，可随时在「模型下载」页通过国内镜像拉取，已有文件会自动跳过：
+            </p>
+            <ul class="feature-list" style="margin-top:0;">
+              <li><strong>faster-whisper base</strong>：英语听力与听写离线转写。</li>
+              <li><strong>Kokoro 中/英文 + Kanade</strong>：KokoClone 本地声音合成，用于口语跟读。</li>
+              <li><strong>无英语听力/口语需求</strong>：可跳过语音模型，仅使用文本大模型与自带 RapidOCR。</li>
+            </ul>
+          </div>
+
+          <div class="ota-shot" data-zoomable data-zoom-caption="模型下载页 — 支持国内镜像自动测速下载 faster-whisper、Kokoro 与 Kanade 模型">
+            <img src="img/b379f14255f1ff5744f1e72a2c98fd7b.png" alt="llmFWL 模型下载真实界面" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Source / Developer Commands -->
+    <section class="section section-tinted" id="install">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Linux 与开发者</div>
+          <h2 class="section-title">从源码运行与构建</h2>
+          <p class="section-desc">Windows 普通用户推荐直接在 <a href="download.html" style="color:var(--primary-text);font-weight:600;">下载页</a> 获取全量包或轻量包；Linux 用户或开发者可按以下命令运行源码。</p>
+        </div>
+
+        <div data-tabs class="reveal">
+          <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" type="button" data-tab-target="g-win">Windows PowerShell</button>
+            <button class="tab-btn" type="button" data-tab-target="g-linux">Linux Bash / uv</button>
+            <button class="tab-btn" type="button" data-tab-target="g-cli">常用 CLI 命令</button>
+            <button class="tab-btn" type="button" data-tab-target="g-build">打包与测试</button>
+          </div>
+
+          <div class="tab-panel active" data-tab-panel="g-win">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="mono">在仓库根目录执行 · Python 3.12</span>
+                <button class="copy-btn" type="button" data-copy="#g-cmd-win">复制</button>
+              </div>
+              <pre><code id="g-cmd-win">git clone https://github.com/AstercoreTeam/freeocs.git
+cd freeocs
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe scripts\build_packages.py
+.\.venv\Scripts\python.exe scripts\build_extension.py
+$env:FREEOCS_PACKAGES = "dist"
+.\.venv\Scripts\python.exe main.py --dev</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="g-linux">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="mono">Linux · 需先安装 gir1.2-webkit2-4.1 与 gir1.2-gtk-3.0</span>
+                <button class="copy-btn" type="button" data-copy="#g-cmd-linux">复制</button>
+              </div>
+              <pre><code id="g-cmd-linux">uv venv --python /usr/bin/python3.12 .venv
+export UV_CACHE_DIR="$PWD/.uv-cache"
+uv pip install --python .venv/bin/python -e ".[dev]"
+.venv/bin/python scripts/build_packages.py
+.venv/bin/python scripts/build_extension.py
+FREEOCS_PACKAGES=dist .venv/bin/python main.py --dev</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="g-cli">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="mono">环境自检、Thorium 下载、模型查看与便携模式</span>
+                <button class="copy-btn" type="button" data-copy="#g-cmd-cli">复制</button>
+              </div>
+              <pre><code id="g-cmd-cli">.\.venv\Scripts\python.exe main.py --check-env
+.\.venv\Scripts\python.exe main.py --download-thorium
+.\.venv\Scripts\python.exe main.py --list-models
+.\.venv\Scripts\python.exe main.py --portable</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-tab-panel="g-build">
+            <div class="code-card">
+              <div class="code-head">
+                <span class="mono">单元测试、Lint 与终端 TUI 打包</span>
+                <button class="copy-btn" type="button" data-copy="#g-cmd-build">复制</button>
+              </div>
+              <pre><code id="g-cmd-build">.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m ruff check freeocs packages/src tests scripts
+.\.venv\Scripts\python.exe scripts\build_tui.py
+.\.venv\Scripts\python.exe scripts\build_release.py --only-ota</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="section-title">常见问题</h2>
+          <p class="section-desc">整理了一些使用前常被问到的问题。</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button class="faq-q" type="button" aria-expanded="true">
+              <span>软件收费吗？会不会上传我的账号或页面数据？</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a" style="max-height:240px;">
+              <div class="faq-a-inner">
+                软件本体按 <strong>AGPL-3.0-only</strong> 免费开源，不含遥测统计。你需要在浏览器里自行登录课程账号，llmFWL 不保存网站密码；API Key 仅保存在本机配置文件中。使用本地 Ollama 无需 API 费用，使用云端模型则按对应服务商计费。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>为什么内置的是 Thorium，而不是普通开源 Chromium？</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                普通开源 Chromium 快照缺少 H.264 / AAC 编解码器，在学习通等平台播放 MP4 视频时可能报错或提示安装 Flash。内置 <strong>Thorium 138</strong> 包含常见音视频编解码器，可自动加载扩展；若受本机环境限制无法启动，启动器也会自动回退尝试系统 Edge 或 Chrome。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>填完答案会自动提交吗？</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                默认不会。所有平台默认关闭自动提交，填完或录完后会停在提交按钮前等待人工核对。需要自动推进时，可以在对应模块的悬浮面板或控制台里显式开启「自动提交」。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>学习通页面出现生僻字混淆字体时怎么处理？</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                学习通模块默认开启「题目截图 OCR」：滚动到题目位置后截取可见区域并放大，交给本地 RapidOCR 识别渲染后的文字以绕开 <code>font-cxsecret</code> 替换字。使用时请保持目标标签页可见、不要最小化浏览器窗口。
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span>后续发布新版本如何升级？</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                在 <a href="download.html" style="color:var(--primary-text);font-weight:600;">下载页</a> 获取几 MB 的 <strong>OTA 增量更新包</strong>，进入软件「更新与安装 → 导入本地包」导入即可。已有模型、浏览器与配置会保留，并支持一键回滚。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="大图预览">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" data-lb-close aria-label="关闭大图">×</button>
+      <img data-lb-img src="" alt="" />
+      <div class="lightbox-caption" data-lb-caption></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+            <span>llmFWL</span>
+          </a>
+          <p>本地优先、插件化的开源学习助手桌面应用，减少重复机械操作，把决定权留给你。</p>
+        </div>
+        <div class="footer-col">
+          <h4>站点导航</h4>
+          <ul>
+            <li><a href="index.html">首页总览</a></li>
+            <li><a href="download.html">下载中心</a></li>
+            <li><a href="features.html">功能详情</a></li>
+            <li><a href="guide.html">上手指南</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>快速跳转</h4>
+          <ul>
+            <li><a href="#models">本地语音模型</a></li>
+            <li><a href="#install">源码与开发命令</a></li>
+            <li><a href="#faq">常见问题 FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>开源协议</h4>
+          <ul>
+            <li><a href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a></li>
+            <li><a href="https://spdx.org/licenses/AGPL-3.0-only.html" target="_blank" rel="noopener noreferrer">AGPL-3.0-only 许可</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AstercoreTeam · qincnd &amp; XueZicheng. Licensed under AGPL-3.0-only.</span>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span>仅供学习研究与辅助效率提升，请合理使用。</span>
+          <button class="lucky-btn" type="button" data-lucky-pull title="抽一张今日主题色签">✦ 手气不错</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

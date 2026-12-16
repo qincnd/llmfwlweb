@@ -1,0 +1,554 @@
+/* ==========================================================================
+   llmFWL Promotional Website — Google Gemini / Material 3 Interactions
+   - Light-first Material 3 theme (with Material 3 Dark toggle)
+   - 5-screen real dark app showcase + lightbox zoom
+   - Badge-free config-driven Download Center (Full + Slim + OTA + Netdisks)
+   - 3 Easter Eggs:
+       1. F12 DevTools Console ASCII art
+       2. Home subtitle reroll + 7x Logo combo spin (from llmFWL native eggs)
+       3. Footer "手气不错" mini theme gacha pull
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const THEME_KEY = "llmfwl-publicweb-theme-m3";
+
+  /* ------------------------------------------------------------------------
+     1. Theme (Default: Google Crisp Light | Toggle: Material 3 Dark)
+     ------------------------------------------------------------------------ */
+  function getInitialTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (_) {}
+    return "light";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll("[data-theme-label]").forEach((el) => {
+      el.textContent = theme === "dark" ? "深色模式" : "浅色模式";
+    });
+    document.querySelectorAll("[data-icon-sun]").forEach((el) => {
+      el.style.display = theme === "dark" ? "inline-block" : "none";
+    });
+    document.querySelectorAll("[data-icon-moon]").forEach((el) => {
+      el.style.display = theme === "dark" ? "none" : "inline-block";
+    });
+  }
+
+  function initTheme() {
+    applyTheme(getInitialTheme());
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        const next = current === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem(THEME_KEY, next);
+        } catch (_) {}
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation & Scroll Reveal
+     ------------------------------------------------------------------------ */
+  function initNav() {
+    const burger = document.querySelector("[data-nav-burger]");
+    const links = document.querySelector("[data-nav-links]");
+    if (!burger || !links) return;
+    burger.addEventListener("click", () => {
+      const open = links.classList.toggle("open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+    links.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        links.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  function initReveal() {
+    const els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Lightbox & Hero 5-Screen Showcase
+     ------------------------------------------------------------------------ */
+  function initLightbox() {
+    const lb = document.querySelector("[data-lightbox]");
+    if (!lb) return;
+    const lbImg = lb.querySelector("[data-lb-img]");
+    const lbCap = lb.querySelector("[data-lb-caption]");
+    const lbClose = lb.querySelector("[data-lb-close]");
+
+    window.__openLightbox = (src, caption) => {
+      if (!lbImg || !src) return;
+      lbImg.src = src;
+      lbImg.alt = caption || "";
+      if (lbCap) lbCap.textContent = caption || "";
+      lb.classList.add("open");
+    };
+
+    const close = () => lb.classList.remove("open");
+    if (lbClose) lbClose.addEventListener("click", close);
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lb.classList.contains("open")) close();
+    });
+
+    document.querySelectorAll("[data-zoomable]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const img = el.tagName === "IMG" ? el : el.querySelector("img");
+        if (!img) return;
+        window.__openLightbox(img.src, el.getAttribute("data-zoom-caption") || img.alt || "");
+      });
+    });
+  }
+
+  function initAppStage() {
+    const stage = document.querySelector("[data-app-stage]");
+    if (!stage) return;
+
+    const tabs = stage.querySelectorAll("[data-stage-tab]");
+    const imgEl = stage.querySelector("[data-stage-img]");
+    const screenEl = stage.querySelector("[data-stage-screen]");
+    const titleEl = stage.querySelector("[data-stage-title]");
+    const descEl = stage.querySelector("[data-stage-desc]");
+    const zoomBtn = stage.querySelector("[data-stage-zoom]");
+
+    function activate(tab) {
+      tabs.forEach((t) => t.classList.toggle("active", t === tab));
+      const src = tab.getAttribute("data-src");
+      const title = tab.getAttribute("data-title") || "";
+      const desc = tab.getAttribute("data-desc") || "";
+      if (imgEl && src) {
+        imgEl.style.opacity = "0.45";
+        imgEl.src = src;
+        imgEl.alt = title;
+        requestAnimationFrame(() => {
+          imgEl.style.opacity = "1";
+        });
+      }
+      if (titleEl) titleEl.textContent = title;
+      if (descEl) descEl.textContent = desc;
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activate(tab));
+    });
+
+    const openZoom = () => {
+      if (!imgEl || !window.__openLightbox) return;
+      const cap = `${titleEl ? titleEl.textContent : ""} — ${descEl ? descEl.textContent : ""}`;
+      window.__openLightbox(imgEl.src, cap);
+    };
+    if (screenEl) screenEl.addEventListener("click", openZoom);
+    if (zoomBtn) zoomBtn.addEventListener("click", openZoom);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Tabs, FAQ & Copy
+     ------------------------------------------------------------------------ */
+  function initTabs() {
+    document.querySelectorAll("[data-tabs]").forEach((root) => {
+      const buttons = root.querySelectorAll("[data-tab-target]");
+      const panels = root.querySelectorAll("[data-tab-panel]");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab-target");
+          buttons.forEach((b) => b.classList.toggle("active", b === btn));
+          panels.forEach((p) =>
+            p.classList.toggle("active", p.getAttribute("data-tab-panel") === target)
+          );
+        });
+      });
+    });
+  }
+
+  async function copyText(text, btn, doneLabel = "已复制") {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    if (!btn) return;
+    const orig = btn.textContent;
+    btn.textContent = doneLabel;
+    btn.classList.add("copied");
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove("copied");
+    }, 1500);
+  }
+
+  function initCopy() {
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sel = btn.getAttribute("data-copy");
+        const target = sel ? document.querySelector(sel) : null;
+        if (target) copyText(target.textContent.trim(), btn);
+      });
+    });
+  }
+
+  function initFaq() {
+    document.querySelectorAll(".faq-item").forEach((item) => {
+      const trigger = item.querySelector(".faq-q");
+      const body = item.querySelector(".faq-a");
+      if (!trigger || !body) return;
+      trigger.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("open");
+        trigger.setAttribute("aria-expanded", String(isOpen));
+        body.style.maxHeight = isOpen ? body.scrollHeight + "px" : "0px";
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Download Center Renderer (Full + Slim + OTA + Netdisks, badge-free)
+     ------------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderDownloadCenter() {
+    const cfg = window.LLMFWL_DOWNLOADS;
+    const host = document.querySelector("[data-download-center]");
+    if (!cfg || !host) return;
+
+    document.querySelectorAll("[data-dl-version]").forEach((el) => {
+      el.textContent = `v${cfg.version}`;
+    });
+    document.querySelectorAll("[data-dl-date]").forEach((el) => {
+      el.textContent = cfg.updatedAt;
+    });
+
+    // First-install two recommended cards: Full + Slim
+    const primaryWrap = host.querySelector("[data-dl-primary]");
+    if (primaryWrap && Array.isArray(cfg.firstInstall)) {
+      primaryWrap.innerHTML = cfg.firstInstall
+        .map((item) => {
+          const notes = (item.notes || []).map((n) => `<li>${escapeHtml(n)}</li>`).join("");
+          const hasUrl = Boolean(item.url && item.url.trim());
+          const href = hasUrl ? escapeHtml(item.url) : "#";
+          const isInternal = Boolean(item.internal) || href.startsWith("#");
+          const targetAttr = isInternal ? "" : 'target="_blank" rel="noopener noreferrer"';
+          const disabledAttr = hasUrl ? "" : 'aria-disabled="true"';
+          const btnClass = item.featured ? "btn-primary" : "btn-outlined";
+          const btnLabel = hasUrl ? escapeHtml(item.buttonText || "前往下载") : "暂未发布";
+          const noteHtml = item.note
+            ? `<div class="dl-note">${escapeHtml(item.note)}</div>`
+            : "";
+          const secondaryAction = isInternal
+            ? `<span class="card-meta">通过下方其他下载渠道获取</span>`
+            : `<a class="btn btn-ghost btn-sm" href="#netdisks">其他下载 ↓</a>`;
+
+          return `
+            <article class="card dl-card ${item.featured ? "card-featured" : "card-elevated"}">
+              <div class="card-head">
+                <span class="card-kicker">${escapeHtml(item.kicker)}</span>
+                <span class="dl-price-tag">${escapeHtml(item.platform)}</span>
+              </div>
+              <h2 class="dl-title">${escapeHtml(item.title)}</h2>
+              <p>${escapeHtml(item.subtitle)}</p>
+              ${noteHtml}
+              <div class="dl-meta-line">
+                <span class="mono">${escapeHtml(item.fileName)}</span>
+                <span>${escapeHtml(item.size)}</span>
+              </div>
+              <ul class="feature-list">${notes}</ul>
+              <div class="dl-actions">
+                <a class="btn ${btnClass} ${hasUrl ? "" : "btn-disabled"}" href="${href}" ${targetAttr} ${disabledAttr}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>${btnLabel}</span>
+                </a>
+                ${secondaryAction}
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // OTA card inside #ota-guide
+    const otaActionWrap = host.querySelector("[data-dl-ota]");
+    if (otaActionWrap && cfg.ota) {
+      const ota = cfg.ota;
+      const hasUrl = Boolean(ota.url && ota.url.trim());
+      const href = hasUrl ? escapeHtml(ota.url) : "#";
+      const disabledAttr = hasUrl ? "" : 'aria-disabled="true"';
+      otaActionWrap.innerHTML = `
+        <div class="dl-meta-line" style="margin:0 0 18px;">
+          <span class="mono">${escapeHtml(ota.fileName)}</span>
+          <span>${escapeHtml(ota.size)}</span>
+          <span>${escapeHtml(ota.platform)}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn btn-primary btn-sm ${hasUrl ? "" : "btn-disabled"}" href="${href}" target="_blank" rel="noopener noreferrer" ${disabledAttr}>
+            ${escapeHtml(ota.buttonText || "下载 OTA 更新包")}
+          </a>
+          <a class="btn btn-outlined btn-sm" href="guide.html">查看上手指南 →</a>
+        </div>
+      `;
+    }
+
+    // Netdisk mirrors (123云盘 / 夸克网盘 / 百度网盘)
+    const netdiskWrap = host.querySelector("[data-dl-netdisks]");
+    if (netdiskWrap) {
+      netdiskWrap.innerHTML = (cfg.netdisks || [])
+        .map((nd) => {
+          const hasUrl = Boolean(nd.url && nd.url.trim());
+          const hasCode = Boolean(nd.code && nd.code.trim());
+          const statusEl = hasUrl
+            ? `<span class="status-text ready">可用</span>`
+            : `<span class="status-text">暂未开放</span>`;
+
+          const codeBlock = hasUrl && hasCode
+            ? `
+              <div class="code-chip-row">
+                <div><span>提取码：</span><strong>${escapeHtml(nd.code)}</strong></div>
+                <button class="mini-copy" type="button" data-copy-raw="${escapeHtml(nd.code)}">复制提取码</button>
+              </div>
+            `
+            : hasUrl
+            ? `
+              <div class="code-chip-row">
+                <span>无需提取码，点击直接前往</span>
+              </div>
+            `
+            : `
+              <div class="code-chip-row">
+                <span>发布后在 <code>js/downloads.js</code> 填写链接即生效</span>
+              </div>
+            `;
+
+          const actionBtn = hasUrl
+            ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${escapeHtml(nd.url)}" target="_blank" rel="noopener noreferrer">打开${escapeHtml(nd.name)} →</a>`
+            : `<span class="btn btn-secondary btn-sm btn-disabled" style="width:100%;" aria-disabled="true">${escapeHtml(nd.name)}链接准备中</span>`;
+
+          return `
+            <article class="card card-elevated netdisk-card">
+              <div class="card-head">
+                <div class="netdisk-brand">
+                  <div class="netdisk-logo ${escapeHtml(nd.cssClass || "")}">${escapeHtml(nd.short)}</div>
+                  <div>
+                    <h3 style="margin:0;font-size:1.06rem;">${escapeHtml(nd.name)}</h3>
+                    <span class="card-meta">${escapeHtml(nd.tag)}</span>
+                  </div>
+                </div>
+                ${statusEl}
+              </div>
+              <p>${escapeHtml(nd.desc)}</p>
+              ${codeBlock}
+              <div style="margin-top:16px;">${actionBtn}</div>
+            </article>
+          `;
+        })
+        .join("");
+
+      netdiskWrap.querySelectorAll("[data-copy-raw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy-raw"), btn, "已复制");
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Easter Eggs (Toast helper + Console ASCII + Logo/Subtitle + "手气不错")
+     ------------------------------------------------------------------------ */
+  let toastTimer = 0;
+  function showToast(message, swatchColor) {
+    let el = document.querySelector(".egg-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "egg-toast";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.innerHTML = "";
+    if (swatchColor) {
+      const dot = document.createElement("span");
+      dot.className = "egg-swatch";
+      dot.style.background = swatchColor;
+      el.appendChild(dot);
+    }
+    const span = document.createElement("span");
+    span.textContent = message;
+    el.appendChild(span);
+
+    requestAnimationFrame(() => el.classList.add("show"));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+  }
+
+  // Egg 1: F12 DevTools Console ASCII Banner
+  function initConsoleEgg() {
+    if (typeof console === "undefined" || !console.log) return;
+    const art = [
+      " _ _           _____        ___     ",
+      "| | |_ __ ___ |  ___|_      _| |    ",
+      "| | | '_ ` _ \\| |_  \\ \\ /\\ / / |    ",
+      "| | | | | | | |  _|  \\ V  V /| |___ ",
+      "|_|_|_| |_| |_|_|     \\_/\\_/ |_____|",
+    ].join("\n");
+    try {
+      console.log(
+        `%c${art}\n%c const int FAITH_IN_GPA = 4; // 既然都按 F12 了，欢迎来 GitHub 一起维护：https://github.com/AstercoreTeam/freeocs`,
+        "color:#1a73e8;font-weight:700;font-family:monospace;line-height:1.25;",
+        "color:#8356f6;font-size:12px;font-family:monospace;padding-top:4px;"
+      );
+    } catch (_) {}
+  }
+
+  // Egg 2: Native llmFWL Subtitle Reroll + 7x Logo Combo Spin
+  function initLogoAndSubtitleEgg() {
+    const QUOTES = [
+      "支持 U校园、WE Learn、学习通、智慧树与 OneClass。连接你自己的大模型与本机语音、OCR 能力辅助完成常见练习，默认停在提交前由你核对。",
+      "《学海挂机录》云：“古之学者为己，今之学者为学分。夫水课之漫漫，若无外物代劳，何以腾身而赴图书馆、潜心于真学问？故君子善假于器也。”",
+      "const int FAITH_IN_GPA = 4;  // 点左上角图标可以再换一句",
+      "Everything is a file, and every video is an MP4 waiting to be skipped.",
+      "滚木彩蛋 — 今天也记得在交卷前瞄一眼结果。",
+    ];
+
+    let currentIdx = 0;
+    let comboCount = 0;
+    let comboTimer = 0;
+    const subtitleEl = document.querySelector("[data-egg-subtitle]");
+    const logoImg = document.querySelector(".site-header .brand-logo");
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function cycleQuote() {
+      currentIdx = (currentIdx + 1) % QUOTES.length;
+      const line = QUOTES[currentIdx];
+      if (subtitleEl) {
+        subtitleEl.textContent = line;
+        if (!reducedMotion) {
+          subtitleEl.classList.remove("egg-flash");
+          void subtitleEl.offsetWidth;
+          subtitleEl.classList.add("egg-flash");
+        }
+      } else {
+        showToast(line);
+      }
+    }
+
+    if (logoImg) {
+      logoImg.title = "点我换一句";
+      logoImg.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        cycleQuote();
+
+        comboCount += 1;
+        clearTimeout(comboTimer);
+        comboTimer = setTimeout(() => {
+          comboCount = 0;
+        }, 2500);
+
+        if (comboCount >= 7) {
+          comboCount = 0;
+          if (!reducedMotion) {
+            logoImg.classList.remove("egg-spin");
+            void logoImg.offsetWidth;
+            logoImg.classList.add("egg-spin");
+            setTimeout(() => logoImg.classList.remove("egg-spin"), 850);
+          }
+          showToast("隐藏成就「水课终结者」：连点 7 次 Logo，记得劳逸结合。", "#8356f6");
+        }
+      });
+    }
+  }
+
+  // Egg 3: Footer "手气不错" Mini Theme Gacha Pull
+  function initLuckyGachaEgg() {
+    const triggers = document.querySelectorAll("[data-lucky-pull]");
+    if (!triggers.length) return;
+
+    const POOL = {
+      rare: [
+        { name: "晴空蓝", color: "#1a73e8", note: "平平淡淡才是真，交卷前记得扫一眼。" },
+        { name: "薄荷青", color: "#0d9488", note: "网络顺畅，今天听力转写一遍过。" },
+        { name: "雾霭灰", color: "#64748b", note: "少点焦虑，把省下来的时间拿去睡觉吧。" },
+      ],
+      epic: [
+        { name: "极光紫", color: "#8b5cf6", note: "紫色品质 · 选词填空顺手牵羊，思路异常清晰。" },
+        { name: "琥珀金", color: "#d97706", note: "紫色品质 · 视频不卡顿，进度条丝滑推进。" },
+      ],
+      legendary: [
+        { name: "星尘虹光", color: "linear-gradient(135deg,#1a73e8,#8b5cf6,#ec4899)", note: "金色品质 · 欧气爆棚！这学期专业课与选修课双双高分。" },
+        { name: "凌晨四点图书馆", color: "linear-gradient(135deg,#0ea5e9,#6366f1)", note: "金色品质 · 抽到稀有签，愿你把精力都花在真正热爱的事上。" },
+      ],
+    };
+
+    let pulls = 0;
+    triggers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pulls += 1;
+        const r = Math.random();
+        let tier = "rare";
+        if (pulls % 8 === 0 || r < 0.08) tier = "legendary";
+        else if (r < 0.34) tier = "epic";
+        const list = POOL[tier];
+        const pick = list[Math.floor(Math.random() * list.length)];
+        const label = tier === "legendary" ? "★ 金色" : tier === "epic" ? "◆ 紫色" : "● 蓝色";
+        showToast(`${label} · ${pick.name} — ${pick.note}`, pick.color);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------------ */
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    initNav();
+    initReveal();
+    initLightbox();
+    initAppStage();
+    initTabs();
+    initCopy();
+    initFaq();
+    renderDownloadCenter();
+    initConsoleEgg();
+    initLogoAndSubtitleEgg();
+    initLuckyGachaEgg();
+  });
+})();

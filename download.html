@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>下载中心 — llmFWL</title>
+  <meta name="description" content="下载 llmFWL 全量包、轻量包与 OTA 增量更新包，支持 GitHub Releases 与 123云盘、夸克网盘、百度网盘分流。" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    try {
+      var t = localStorage.getItem("llmfwl-publicweb-theme-m3");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+        <span>llmFWL</span>
+      </a>
+
+      <nav class="nav-links" data-nav-links aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link active" href="download.html">下载</a>
+        <a class="nav-link" href="features.html">功能详情</a>
+        <a class="nav-link" href="guide.html">上手指南</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换浅色/深色模式">
+          <svg data-icon-moon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg data-icon-sun style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label" data-theme-label>浅色模式</span>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        </a>
+
+        <button class="icon-btn nav-burger" type="button" data-nav-burger aria-expanded="false" aria-label="展开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main data-download-center>
+    <!-- Banner -->
+    <section class="page-banner">
+      <div class="container reveal">
+        <div class="pill" style="margin-bottom:16px;">
+          <svg class="sparkle" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10Z"/></svg>
+          <span>当前版本 <strong data-dl-version style="color:var(--text);">v1.0.2</strong> · 更新于 <span data-dl-date>2026-12-15</span> · AGPL-3.0 开源</span>
+        </div>
+        <h1>下载 <span class="gemini-text">llmFWL</span></h1>
+        <p>
+          首次安装提供<strong>全量包</strong>与<strong>轻量包</strong>两种选择；已安装旧版本的用户可直接下载几 MB 的 <strong>OTA 增量更新包</strong>进行升级。
+        </p>
+      </div>
+    </section>
+
+    <!-- First-time Install: Full + Slim -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head reveal" style="margin-bottom:28px;">
+          <div class="eyebrow">首次安装推荐</div>
+          <h2 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.1rem);">按需选择全量包或轻量包</h2>
+        </div>
+        <div class="grid-2 reveal" data-dl-primary>
+          <!-- Rendered from publicweb/js/downloads.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Existing Users: OTA Hot Update -->
+    <section class="section" id="ota-guide">
+      <div class="container">
+        <div class="ota-preview-box reveal">
+          <div>
+            <div class="eyebrow">已有安装升级 · OTA 增量更新包</div>
+            <h2 class="section-title" style="font-size:clamp(1.55rem,2.8vw,2.1rem);">老用户升级，无需重下整包</h2>
+            <p class="section-desc" style="font-size:0.95rem;margin-bottom:18px;">
+              当网课平台有适配更新或界面优化时，只需下载几 MB 的 <code>llmFWL-ota-*.zip</code>，在软件内导入即可更新，已有的模型与浏览器不受影响：
+            </p>
+            <ul class="feature-list" style="margin:0 0 20px;">
+              <li><strong>第 1 步</strong>：打开软件左侧栏「更新与安装」。</li>
+              <li><strong>第 2 步</strong>：点击「导入本地包 → 选择文件…」，选中下载好的 OTA zip 包。</li>
+              <li><strong>第 3 步</strong>：软件校验 SHA-256 并自动备份旧版后生效；必要时可随时点击「回滚上次更新」。</li>
+            </ul>
+            <div data-dl-ota>
+              <!-- Rendered from publicweb/js/downloads.js -->
+            </div>
+          </div>
+
+          <div class="ota-shot" data-zoomable data-zoom-caption="更新与安装页 — 支持识别 OTA 更新包与模块包，安装前自动校验并备份">
+            <img src="img/241a8701b0cd0e93b413139599fb33ee.png" alt="llmFWL 更新与安装真实界面" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domestic Netdisk Mirrors -->
+    <section class="section section-tinted" id="netdisks">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">其他下载</div>
+          <h2 class="section-title">其他下载渠道</h2>
+          <p class="section-desc">
+            提供全量包、轻量包与 OTA 更新包的网盘分流。带提取码的渠道支持一键复制，链接统一在 <code>js/downloads.js</code> 中维护。
+          </p>
+        </div>
+
+        <div class="grid-3 reveal" data-dl-netdisks>
+          <!-- Rendered from publicweb/js/downloads.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Version Selection Table + Notes -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">如何选择</div>
+          <h2 class="section-title">不同安装方式对照</h2>
+        </div>
+
+        <div class="data-table-wrap reveal" style="margin-bottom:28px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>版本</th>
+                <th>适用人群</th>
+                <th>包含内容</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>全量包</strong></td>
+                <td>首次安装、不想单独下载模型的 Windows 用户</td>
+                <td>主程序 + 全部需要使用的模型 + 内置 Chromium（Thorium）</td>
+                <td>约 1 – 1.5 GB，<strong>通过其他下载渠道分发</strong>，解压即用</td>
+              </tr>
+              <tr>
+                <td><strong>轻量包</strong></td>
+                <td>首次安装、希望体积小或仅用云端能力的 Windows 用户</td>
+                <td>主程序 + 前端 + 5 个平台模块 + 浏览器扩展</td>
+                <td>托管于 GitHub 与其他下载渠道，首次启动可按需补装模型</td>
+              </tr>
+              <tr>
+                <td><strong>OTA 更新包</strong></td>
+                <td>已安装旧版本需要升级的用户</td>
+                <td>最新前端、网课模块包与浏览器扩展</td>
+                <td>仅几 MB，在「更新与安装」导入，不覆盖模型</td>
+              </tr>
+              <tr>
+                <td><strong>源码运行</strong></td>
+                <td>Linux 用户或开发者</td>
+                <td>完整 Python 3.12 源码</td>
+                <td>查看 <a href="guide.html#install" style="color:var(--primary-text);font-weight:600;">上手指南 → 源码启动</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2 reveal">
+          <div class="card">
+            <h3>Windows 安全提示说明</h3>
+            <p style="margin-top:8px;">
+              开源打包程序通常未购买商业代码签名证书，Windows 首次运行 <code>llmFWL.exe</code> 时可能弹出 SmartScreen 提醒，点「更多信息 → 仍要运行」即可。你也可以克隆仓库使用 <code>scripts/build_tui.py</code> 自行构建。
+            </p>
+          </div>
+          <div class="card">
+            <h3>系统运行要求</h3>
+            <p style="margin-top:8px;">
+              <strong>Windows</strong>：Windows 10 / 11（64 位），需已安装 WebView2 Runtime（系统通常自带）。<br />
+              <strong>Linux</strong>：Python 3.12 及 <code>gir1.2-webkit2-4.1</code>、<code>gir1.2-gtk-3.0</code>。<br />
+              不强制要求独立显卡，普通 CPU 即可运行本地转写、OCR 与语音合成。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="大图预览">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" data-lb-close aria-label="关闭大图">×</button>
+      <img data-lb-img src="" alt="" />
+      <div class="lightbox-caption" data-lb-caption></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand-logo" src="assets/logo.png" alt="llmFWL Logo" />
+            <span>llmFWL</span>
+          </a>
+          <p>本地优先、插件化的开源学习助手桌面应用，减少重复机械操作，把决定权留给你。</p>
+        </div>
+        <div class="footer-col">
+          <h4>站点导航</h4>
+          <ul>
+            <li><a href="index.html">首页总览</a></li>
+            <li><a href="download.html">下载中心</a></li>
+            <li><a href="features.html">功能详情</a></li>
+            <li><a href="guide.html">上手指南</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>下载通道</h4>
+          <ul>
+            <li><a href="https://github.com/AstercoreTeam/freeocs/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a></li>
+            <li><a href="#netdisks">123云盘 / 夸克 / 百度</a></li>
+            <li><a href="#ota-guide">OTA 增量更新说明</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>开源协议</h4>
+          <ul>
+            <li><a href="https://github.com/AstercoreTeam/freeocs" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a></li>
+            <li><a href="https://spdx.org/licenses/AGPL-3.0-only.html" target="_blank" rel="noopener noreferrer">AGPL-3.0-only 许可</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AstercoreTeam · qincnd &amp; XueZicheng. Licensed under AGPL-3.0-only.</span>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span>仅供学习研究与辅助效率提升，请合理使用。</span>
+          <button class="lucky-btn" type="button" data-lucky-pull title="抽一张今日主题色签">✦ 手气不错</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/downloads.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
