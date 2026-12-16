@@ -180,8 +180,18 @@
     const imgEl = stage.querySelector("[data-stage-img]");
     const screenEl = stage.querySelector("[data-stage-screen]");
     const titleEl = stage.querySelector("[data-stage-title]");
+    const winTitleEl = stage.querySelector("[data-stage-win-title]");
     const descEl = stage.querySelector("[data-stage-desc]");
     const zoomBtn = stage.querySelector("[data-stage-zoom]");
+
+    // 预加载其余界面截图，切换 Tab 零闪烁
+    tabs.forEach((tab) => {
+      const src = tab.getAttribute("data-src");
+      if (src) {
+        const pre = new Image();
+        pre.src = src;
+      }
+    });
 
     function activate(tab) {
       tabs.forEach((t) => {
@@ -193,7 +203,7 @@
       const title = tab.getAttribute("data-title") || "";
       const desc = tab.getAttribute("data-desc") || "";
       if (imgEl && src) {
-        imgEl.style.opacity = "0.45";
+        imgEl.style.opacity = "0.55";
         imgEl.src = src;
         imgEl.alt = title;
         requestAnimationFrame(() => {
@@ -201,6 +211,7 @@
         });
       }
       if (titleEl) titleEl.textContent = title;
+      if (winTitleEl) winTitleEl.textContent = title ? `llmFWL — ${title}` : "llmFWL";
       if (descEl) descEl.textContent = desc;
     }
 
@@ -342,6 +353,7 @@
 
     syncOpenHeights();
     openFaqFromHash();
+    window.addEventListener("load", syncOpenHeights);
     window.addEventListener("resize", syncOpenHeights);
     window.addEventListener("hashchange", openFaqFromHash);
   }
@@ -648,6 +660,370 @@
   }
 
   /* ------------------------------------------------------------------------
+     7. Scroll Polish (Scrolled Header + Top Progress Bar + Back-to-Top)
+     ------------------------------------------------------------------------ */
+  function initScrollPolish() {
+    const header = document.querySelector(".site-header");
+
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    const topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "back-to-top";
+    topBtn.setAttribute("aria-label", "回到顶部");
+    topBtn.title = "回到顶部";
+    topBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>';
+    document.body.appendChild(topBtn);
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+
+    let rafId = 0;
+    function update() {
+      rafId = 0;
+      const y = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+
+      if (header) header.classList.toggle("scrolled", y > 12);
+      bar.style.transform = `scaleX(${ratio})`;
+      bar.classList.toggle("visible", y > 24 && docHeight > 120);
+      topBtn.classList.toggle("show", y > 420);
+    }
+
+    function onScroll() {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    }
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Subtle Winter Snowfall (Restrained, Theme-Aware, Low-CPU Canvas)
+     ------------------------------------------------------------------------ */
+  function initWinterSnow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "winter-snow-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let flakes = [];
+    let rafId = 0;
+    let lastTime = 0;
+
+    function createFlake(randomY) {
+      const r = 1.8 + Math.random() * 3.0;
+      const isCrystal = r >= 3.3 && Math.random() < 0.65;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -r * 2 - Math.random() * 28,
+        r,
+        isCrystal,
+        angle: Math.random() * Math.PI * 2,
+        spin: (-0.35 + Math.random() * 0.7),
+        vy: 15 + r * 8.5 + Math.random() * 10, // px/sec (gentle & slow)
+        vx: -5 + Math.random() * 10,
+        phase: Math.random() * Math.PI * 2,
+        swayAmp: 7 + Math.random() * 14,
+        swayFreq: 0.35 + Math.random() * 0.45,
+        alpha: 0.28 + Math.random() * 0.56,
+      };
+    }
+
+    function drawCrystal(x, y, radius, angle, strokeStyle) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.strokeStyle = strokeStyle;
+      ctx.lineWidth = Math.max(0.9, radius * 0.22);
+      ctx.lineCap = "round";
+      for (let k = 0; k < 3; k += 1) {
+        const a = (k * Math.PI) / 3;
+        const dx = Math.cos(a) * radius;
+        const dy = Math.sin(a) * radius;
+        ctx.beginPath();
+        ctx.moveTo(-dx, -dy);
+        ctx.lineTo(dx, dy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 克制的雪花数量：桌面约 28~40 片，移动端约 14~20 片
+      const target = Math.max(14, Math.min(40, Math.round((width * height) / 36000)));
+      if (flakes.length < target) {
+        while (flakes.length < target) flakes.push(createFlake(true));
+      } else if (flakes.length > target) {
+        flakes.length = target;
+      }
+    }
+
+    function draw(now) {
+      rafId = 0;
+      if (document.hidden) return;
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+      if (document.documentElement.getAttribute("data-theme") !== "dark") {
+        return;
+      }
+      const rgb = "226, 238, 255";
+      const maxAlpha = 0.52;
+      const t = now / 1000;
+
+      for (let i = 0; i < flakes.length; i += 1) {
+        const f = flakes[i];
+        f.y += f.vy * dt;
+        f.x += (f.vx + Math.sin(t * f.swayFreq + f.phase) * f.swayAmp) * dt;
+        f.angle += f.spin * dt;
+
+        if (f.y > height + f.r * 2 + 4) {
+          flakes[i] = createFlake(false);
+          continue;
+        }
+        if (f.x < -16) f.x = width + 16;
+        else if (f.x > width + 16) f.x = -16;
+
+        const color = `rgba(${rgb}, ${(f.alpha * maxAlpha).toFixed(3)})`;
+        if (f.isCrystal) {
+          drawCrystal(f.x, f.y, f.r * 1.15, f.angle, color);
+        } else {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    function start() {
+      if (!rafId && !document.hidden) {
+        lastTime = 0;
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    function syncTheme() {
+      if (document.documentElement.getAttribute("data-theme") === "dark" && !document.hidden) {
+        start();
+      } else {
+        stop();
+        ctx.clearRect(0, 0, width, height);
+      }
+    }
+
+    resize();
+    syncTheme();
+
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", syncTheme);
+    new MutationObserver(syncTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     9. Google-style Cursor Spotlight on Cards & Feature Surfaces
+     ------------------------------------------------------------------------ */
+  function initCardSpotlight() {
+    if (
+      window.matchMedia &&
+      (!window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+
+    const targets = document.querySelectorAll(".card, .ota-preview-box, .cta-banner");
+    targets.forEach((el) => {
+      let rafId = 0;
+      let lastX = 0;
+      let lastY = 0;
+
+      el.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = el.getBoundingClientRect();
+          lastX = e.clientX - rect.left;
+          lastY = e.clientY - rect.top;
+          if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+              rafId = 0;
+              el.style.setProperty("--mx", `${lastX}px`);
+              el.style.setProperty("--my", `${lastY}px`);
+            });
+          }
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Subtle Google-style Cursor Trail (Tapered Luminous Ribbon)
+     ------------------------------------------------------------------------ */
+  function initCursorTrail() {
+    if (
+      window.matchMedia &&
+      (!window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.className = "cursor-trail-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = 0;
+    const points = [];
+    const MAX_POINTS = 18;
+    const LIFE_MS = 280;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function render(now) {
+      rafId = 0;
+      ctx.clearRect(0, 0, width, height);
+
+      while (points.length && now - points[0].t > LIFE_MS) {
+        points.shift();
+      }
+      if (points.length < 2) {
+        return;
+      }
+
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      const startColor = isDark ? [168, 199, 250] : [26, 115, 232];
+      const endColor = isDark ? [197, 138, 249] : [131, 86, 246];
+      const maxAlpha = isDark ? 0.46 : 0.32;
+
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (let i = 1; i < points.length; i += 1) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        const progress = i / (points.length - 1);
+        const ageRatio = 1 - Math.min(1, (now - p1.t) / LIFE_MS);
+        const alpha = progress * ageRatio * maxAlpha;
+        if (alpha <= 0.005) continue;
+
+        const r = Math.round(startColor[0] + (endColor[0] - startColor[0]) * (1 - progress));
+        const g = Math.round(startColor[1] + (endColor[1] - startColor[1]) * (1 - progress));
+        const b = Math.round(startColor[2] + (endColor[2] - startColor[2]) * (1 - progress));
+
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = Math.max(0.6, progress * (isDark ? 4.8 : 4.2));
+        ctx.stroke();
+      }
+
+      const tip = points[points.length - 1];
+      const tipAge = 1 - Math.min(1, (now - tip.t) / LIFE_MS);
+      if (tipAge > 0.05) {
+        ctx.beginPath();
+        ctx.arc(tip.x, tip.y, isDark ? 2.4 : 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${startColor[0]}, ${startColor[1]}, ${startColor[2]}, ${(tipAge * (isDark ? 0.55 : 0.38)).toFixed(3)})`;
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(render);
+    }
+
+    function schedule() {
+      if (!rafId && !document.hidden) {
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        const now = performance.now();
+        const last = points[points.length - 1];
+        if (last) {
+          const dx = e.clientX - last.x;
+          const dy = e.clientY - last.y;
+          if (dx * dx + dy * dy < 4) return;
+        }
+        points.push({ x: e.clientX, y: e.clientY, t: now });
+        if (points.length > MAX_POINTS) points.shift();
+        schedule();
+      },
+      { passive: true }
+    );
+    document.addEventListener("pointerleave", () => {
+      points.length = 0;
+      ctx.clearRect(0, 0, width, height);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
@@ -660,6 +1036,10 @@
     initCopy();
     initFaq();
     renderDownloadCenter();
+    initScrollPolish();
+    initWinterSnow();
+    initCardSpotlight();
+    initCursorTrail();
     initConsoleEgg();
     initLogoAndSubtitleEgg();
     initLuckyGachaEgg();
